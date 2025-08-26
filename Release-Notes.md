@@ -1,51 +1,258 @@
-# Release Notes
+# Changelog
 
-最新の変更はリポジトリの `CHANGELOG.md` を参照してください。ここでは主要トピックを抜粋します。
+All notable changes to this project will be documented in this file.
 
-## 0.1.5 (2025-08-25)
-- デバッグ: `debug.showBounds` で境界ボックス表示を明示的に制御（`debug` は boolean | object）
-- カラーマップ: `colorMap: 'viridis' | 'inferno'`、発散配色 `diverging`/`divergingPivot`
-- 強調表示: `highlightTopN` と `highlightStyle` で上位Nボクセルを強調
-- 非推奨: `batchMode` はDeprecated（互換性のため受理するが無視。将来削除）
-- ドキュメント: README / API / Wiki を v0.1.5 に同期
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.1.4 (2025-08-24)
-- 新機能: `autoVoxelSize` によるボクセルサイズ自動決定（`voxelSize` 未指定時）
-- 統計/デバッグ拡充: `HeatboxStatistics` と `getDebugInfo()` に自動調整の詳細を追加
-- 仕様明確化: 実描画寸法は各軸の実セルサイズ `cellSizeX/Y/Z` を使用する旨を明記
-- 不具合修正: 分母ゼロ安全化と寸法計算の是正で隣接ボクセルの重なりを解消
-- ドキュメント: API/Getting Started/Examples を v0.1.4 内容に同期
+## [Unreleased]
 
-## 0.1.3 (2025-01-22)
-- 統計の整合性: `renderedVoxels` を実描画数と一致させる修正
-- デバッグ制御: `debug` オプションでログ出力や境界表示を制御
-- 互換性/サンプル: UMD対応の高度な例と日本語UI統一、CDN整合
-- 細かな修正: 選択イベント情報の取得や未使用コードの整理 等
+> **Note**: 将来の予定・ロードマップは [ROADMAP.md](ROADMAP.md) および [GitHub Issues](https://github.com/hiro-nyon/cesium-heatbox/issues) で管理されています。
 
-## 0.1.2 (2025-10-05)
-- **視認性改善**: `wireframeOnly`オプションで枠線のみ表示、重なったボクセルが見やすく
-- **高さベース表現**: `heightBased`オプションで密度を高さで視覚化
-- **UI拡張**: Playgroundに新しい表示オプションを追加
-- **テスト整備**: シンプル化されたAPIに対応したテストケース更新
+## [0.1.6] - 2024-12-28
 
-## 0.1.1 (2025-08-20)
-- **レンダリング実装の変更**: PrimitiveベースからEntityベースへ移行
-- **互換性の向上**: Cesium 1.132との完全互換性を確保
-- **エラー処理の強化**: エンティティの削除と表示/非表示切り替えでのエラー処理改善
-- **デバッグ支援**: バウンディングボックス表示と詳細ログ出力
+### Added
+- **枠線重なり対策**: `voxelGap` オプションによるボクセル間ギャップ設定で視認性向上
+- **枠線透明度制御**: `outlineOpacity` オプションで重なり部分の視覚ノイズ軽減
+- **動的枠線太さ制御**: `outlineWidthResolver` 関数により個別ボクセルの枠線太さを動的調整
+- **Legend実装ガイド**: `docs/legend-implementation-guide.md` でカスタム凡例の実装方法を詳細解説
+- **Wiki自動同期**: `tools/wiki-sync.js` によるJSDoc HTML→Markdown変換自動化
+- **GitHub Actions**: Wiki更新の完全自動化ワークフロー (`.github/workflows/wiki-sync.yml`)
+- **パフォーマンステスト**: `outlineWidthResolver` 使用時のパフォーマンス影響測定
+- **Examples UI強化**: v0.1.6新機能のリアルタイム調整UI（voxelGap, outlineOpacity, adaptiveOutline）
 
-## 0.1.0 (2025-09-15)
-- 安定版リリース（alpha から移行）
-- CI（GitHub Actions）導入、ツリーシェイキング対応
-- README/設定の整理、重複設定の解消
+### Enhanced
+- **VoxelRenderer**: 枠線重なり対策とパフォーマンス最適化
+- **Examples**: 適応的枠線制御のデモ実装（密度に応じた動的太さ調整）
+- **Test Coverage**: 色補間・発散配色・TopN強調の主要分岐テスト追加
+- **Documentation**: Wiki保守手順書 (`docs/wiki-maintenance.md`) 追加
 
-## 0.1.0-alpha.3
-- 新規 API 追加: `createFromEntities`, `getOptions`, `getDebugInfo`, `Heatbox.filterEntities`
-- Jest 設定の安定化、JSDoc/型定義生成スクリプト整備
-- ESM/UMD エントリーポイント整理、外部モジュール扱い調整
+### Technical
+- **Dependencies**: `jsdom` 追加（Wiki同期用）
+- **Validation**: `voxelGap`/`outlineOpacity`/`outlineWidthResolver` の新オプション検証
+- **Performance**: 動的枠線制御のパフォーマンス影響<5%を達成（ADR-0003受け入れ基準準拠）
 
-## 0.1.0-alpha.2 / alpha.1
-- 初期実装、基本ボクセル可視化と統計
-- 仕様・開発ガイド・クイックスタートの追加
+### Compatibility
+- **Non-breaking**: 全ての変更は後方互換性を維持
+- **CesiumJS**: 1.120.0+ サポート継続
+- **Browser**: モダンブラウザ (ES6+) 対応
 
-> 詳細は `CHANGELOG.md` を参照してください。
+## [0.1.5] - 2025-08-25
+
+### Added
+- **デバッグ境界制御**: `debug.showBounds` オプションでバウンディングボックス表示のON/OFF制御。`debug: true` (従来)と `debug: { showBounds: true }` (新規)をサポート。
+- **知覚均等カラーマップ**: `colorMap: 'viridis'` / `'inferno'` オプションで科学的定番のカラーマップをサポート。既存の `minColor`/`maxColor` は、`colorMap: 'custom'` で継続使用可能。
+- **二極性データ対応**: `diverging: true` と `divergingPivot` オプションでblue-white-red発散配色を実装。正負値のデータに適合。
+- **TopN強調表示**: `highlightTopN` オプションで密度上位Nボクセルのみを強調表示。`highlightStyle` でアウトライン幅や不透明度の調整が可能。
+
+### Deprecated
+- **batchMode非推奨化**: `batchMode: 'auto'` オプションは非推奨化され、`debug` 時に警告を表示。v1.0.0で削除予定。
+
+### Changed
+- **Logger拡張**: `Logger.setLogLevel()` が `debug` オプションのオブジェクト形式に対応。互換性を保ちつつ拡張。
+- **VoxelRenderer機能拡張**: カラーマップ対応とTopN強調表示で `interpolateColor()` 関数を大幅強化。
+- **ドキュメント更新**: README.md でv0.1.5の新機能を記載。
+
+### Fixed
+- **バージョン整合性**: package.json の peerDependencies `cesium: "^1.120.0"` とサンプルファイルのCDN参照(1.120)が一致であることを確認。
+
+### Technical
+- **バージョン更新**: package.json を v0.1.5 に更新
+- **constants.js拡張**: DEFAULT_OPTIONS にv0.1.5新機能のデフォルト値を追加
+- **validation.js強化**: 新オプションのバリデーションとbatchMode非推奨警告を実装
+- **カラーマップLUT**: VoxelRendererに16段階のviridis/inferno/divergingカラーテーブルを実装
+
+## [0.1.4] - 2025-08-24
+
+### Added
+- **ボクセルサイズ自動決定機能**: エンティティ数・分布範囲から最適な `voxelSize` を推定する `autoVoxelSize` オプションを追加（`voxelSize` 未指定時に有効）。データ密度に応じてパフォーマンス制限内で最適なサイズを自動算出。
+- **統計情報拡張**: 自動調整の有無・元サイズ・最終サイズ・調整理由を `HeatboxStatistics` に追加（`autoAdjusted`, `originalVoxelSize`, `finalVoxelSize`, `adjustmentReason`）。
+- **デバッグ情報拡張**: `getDebugInfo()` に `autoVoxelSizeInfo` として自動調整関連の詳細情報を追加（データ範囲、推定密度、調整ログ）。
+- **基本例のUI改良**: `examples/basic` に Auto Voxel Size 切替チェックボックスと自動調整統計表示を追加。手動・自動の比較が可能。
+
+### Changed
+- **寸法仕様の明確化**: 描画ボックスの幅・奥行・高さは各軸の実セルサイズ（`cellSizeX/Y/Z`）を使用し、`voxelSize` は目標値として扱う仕様をドキュメントに明記。
+- **API仕様の更新**: 全ドキュメント（API.md, wiki/*）でv0.1.4の新機能と寸法仕様変更を反映。
+- **型定義の更新**: TypeScript定義に `autoVoxelSize` オプションと拡張統計フィールドを追加。
+
+### Fixed
+- **ボクセル重なり完全解決**: `DataProcessor.js` で分母ゼロ安全対策（`lonDen === 0 ? 0 : Math.floor(...)`）とボックス寸法の軸別実セルサイズ使用により、隣接ボクセルの重なりを完全に解消。
+- **VoxelRenderer.js**: 描画時の寸法を `grid.cellSizeX/Y/Z` を優先使用し、フォールバック値も含めた堅牢な実装。
+- **VoxelGrid.js**: 実際のセルサイズ（`cellSizeX/Y/Z`）をグリッド情報に追加し、ceil操作による分割数増加を考慮した正確な寸法計算を実装。
+
+### Technical
+- 新規ユーティリティ関数: `estimateInitialVoxelSize()`, `calculateDataRange()` を `validation.js` に追加
+- パフォーマンス制限チェック: `validateVoxelCount()` との連携で制限超過時の自動調整
+- 統計収集の強化: 自動調整プロセスの全情報を統計・デバッグ両方に記録
+
+## [0.1.3] - 2025-08-23
+
+### Fixed
+- **選択イベント情報の修正**: `pickedObject.id.type` → `pickedObject.id.properties?.type` の判定不一致を修正
+- **統計値の整合性修正**: `renderedVoxels` が実際の描画数を反映しない問題を修正  
+- **ピック判定のキー取得**: `properties.key` から正しくキー値を取得するよう修正
+- **未使用コード削除**: `this._selectedEntitySubscription` を完全に削除
+- **Cesiumバージョン整合**: examples の CDN を 1.132 → 1.120 に修正
+
+### Changed
+- **型定義生成の整合性**: `tools/build-types.js` に `wireframeOnly`, `heightBased`, `outlineWidth`, `debug` オプションを追加
+- **ログ抑制機能**: `debug` フラグや `NODE_ENV` による `console.log` 出力制御を実装
+- **デフォルト設定最適化**: `DEFAULT_OPTIONS.debug = false` に変更（本番環境向け）
+- **Debug境界ボックス制御**: `options.debug` 連動でバウンディングボックス表示をON/OFF制御
+
+### Added  
+- **基本例のUX改善**: UMD読み込み方式・日本語UI統一・Debugログチェックボックス追加
+- **統計表示の改善**: 描画制限による非表示ボクセルの説明を追加
+- **高度な例のUMD対応**: `wireframe-height-demo-umd.html` でブラウザ直接実行対応
+- **Wiki API更新**: `HeatboxStatistics.renderedVoxels` を追記
+
+### Technical
+- **JSDoc HTML完全再生成**: docs/api内を最新実装に同期
+- **パッケージバージョン更新**: v0.1.3にバージョンアップ
+- **Lintエラー**: 0件達成・コード品質向上
+
+## [0.1.2] - 2025-08-20
+
+### Added
+- `wireframeOnly` オプション: 枠線のみ表示で視認性を大幅改善
+- `heightBased` オプション: 密度に応じた高さベース表現
+- `outlineWidth` オプション: 枠線の太さ調整機能
+- Playgroundに新しい表示オプションのUI追加
+- `examples/advanced/wireframe-height-demo.js`: v0.1.2新機能の包括的デモ
+- `examples/advanced/performance-optimization.js`: 大量データ処理とパフォーマンス最適化例
+- `examples/advanced/README.md`: 高度な使用例の詳細ドキュメント
+
+### Changed
+- 重なったボクセルの視認性問題を解決
+- デバッグログ出力の最適化（ESLintエラー対応）
+- 全ドキュメントにnpm未登録状況の明記とGitHub取得方法の案内
+- `examples/basic/`: v0.1.2新機能に対応したUI・ロジック更新
+- `examples/advanced/entity-filtering.js`: 削除されたAPIの置き換えと新機能対応
+- `wiki/Examples.md`: v0.1.2新機能の実用例を追加
+- `wiki/Getting-Started.md`: npm未登録対応とインストール手順更新
+- `types/index.d.ts`: 新オプションの型定義追加
+
+### Fixed
+- ESLintエラーとワーニングを修正
+- 未使用変数とconsole.logの適切な処理
+- v0.1.2のシンプル化に伴うテストケースの更新と修正
+- 削除されたAPI（`CoordinateTransformer.getEntityPosition`等）を使用していたexamplesを修正
+
+## [0.1.1] - 2025-08-20
+
+### Changed
+- レンダリング実装をPrimitiveベースからEntityベースに変更
+- コンポーネント設計をシンプル化（直接的なアプローチ）
+- 座標変換ロジックの簡素化とパフォーマンス最適化
+- デバッグログ出力の強化
+
+### Fixed
+- Cesium 1.132との互換性問題を解決
+- `entity.isDestroyed` メソッド呼び出しでのエラー対応
+- エンティティの削除と表示/非表示切り替えでのエラー処理強化
+- バウンディングボックス表示によるデバッグ支援機能追加
+
+## [0.1.0] - 2025-08-20
+
+### Added
+- GitHub Actions CI workflow
+- Contributing guidelines (docs/contributing.md)
+- Tree-shaking support with sideEffects: false
+- Rendering cap via `maxRenderVoxels` (draw top-N dense voxels)
+- Unit tests for core modules (VoxelGrid, DataProcessor, VoxelRenderer)
+- GitHub Wiki pages (`wiki/*`) and publishing script (`tools/wiki/publish-wiki.sh`)
+
+### Changed
+- Upgraded from alpha to stable release
+- Restricted console output to development environment only
+- Optimized package.json files array (removed src/ from distribution)
+- Heatbox auto-adjusts voxel size to keep total voxels under performance limits
+- Simplified CI workflow and updated Codecov settings
+- API documentation refined and aligned with implementation
+
+### Fixed
+- Removed duplicate Jest configuration files
+- Updated README links to point to existing files
+
+## [0.1.0-alpha.3] - 2025-08-19
+
+### Added
+- New Heatbox APIs: `createFromEntities`, `getOptions`, `getDebugInfo`, static `filterEntities`
+- Jest configuration migrated to CJS (`jest.config.cjs`) with robust Cesium module mock
+- JSDoc config (`jsdoc.config.json`) and benchmark stub (`tools/benchmark.js`) for CI stability
+- Types generation script (`tools/build-types.js`) and published `types/index.d.ts`
+
+### Changed
+- Unified Cesium imports to `import * as Cesium from 'cesium'`
+- Fixed package entry points/exports to match built files (ESM/UMD)
+- Webpack externals handling adjusted for ESM/UMD targets
+- README documentation links corrected to existing docs
+- Coverage thresholds tuned (temporary) until broader tests are added
+
+### Fixed
+- Bounds validation bug in sample data utility
+- Zero-range and normalization edge cases in grid/index calculation
+- Test failures due to missing Cesium mocks and ESM config mismatch
+
+## [0.1.0-alpha.2] - 2025-01-21
+
+### Added
+- Enhanced documentation for developer onboarding
+- Troubleshooting section in getting-started.md
+- Development guide for beginners
+- Quick-start guide for immediate usage
+- Git and npm reference guide
+- Data source selection API (roadmap)
+
+### Changed
+- Updated release workflow to support staged npm tags (alpha, beta, rc, latest)
+- Improved CI/CD pipeline configuration
+- Enhanced specification roadmap with data source selection feature
+
+### Fixed
+- ESLint configuration compatibility issues (downgraded to 8.x)
+- Jest configuration for module name mapping
+- Package dependency conflicts
+- Build system configuration issues
+- Test setup and import paths
+- Removed @types/cesium dependency conflicts
+
+### Technical
+- Cleaned up node_modules and package-lock.json
+- Reinstalled dependencies with proper versions
+- Confirmed successful build and test execution
+
+## [0.1.0-alpha.1] - 2025-07-09
+
+### Added
+- Initial implementation of Heatbox core library
+- Basic voxel-based 3D heatmap visualization
+- Entity processing and coordinate transformation
+- HSV color interpolation for density visualization
+- Batch rendering with Cesium Primitives
+- Comprehensive test suite with Jest
+- TypeScript type definitions
+- Basic usage examples
+- Complete project structure with build system
+
+### Features
+- Process CesiumJS entities into 3D voxel grid
+- Automatic bounds calculation from entity distribution
+- Configurable voxel size and appearance options
+- Performance optimizations for large datasets
+- Error handling and validation
+
+### Technical
+- ES modules support with UMD fallback
+- Webpack build system with Babel transpilation
+- ESLint configuration with TypeScript support
+- GitHub Actions CI/CD pipeline
+- Comprehensive documentation
+
+### Known Issues
+- Data source selection not yet implemented
+- Real-time updates not supported
+- Limited to uniform voxel sizes
+
+### Breaking Changes
+- None (initial release)

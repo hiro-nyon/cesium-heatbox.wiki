@@ -1,105 +1,309 @@
-# Getting Started
+# 開発環境のセットアップ
 
-> **⚠️ 重要**: このライブラリは現在npm未登録です。[Quick-Start](Quick-Start.md)を参照してGitHubから取得してください。
+> **⚠️ 注意**: このライブラリは現在npm未登録です。GitHubから直接取得する必要があります。
 
-このページでは、ライブラリ利用者向けに最短で使い始めるための手順を説明します。
+## 必要な環境
+
+- Node.js 18.0.0 以上
+- npm 8.0.0 以上
+- Git
 
 ## インストール
 
-現在npm未登録のため、以下の方法で取得してください：
-
-### GitHubから直接取得
 ```bash
+# リポジトリをクローン
 git clone https://github.com/hiro-nyon/cesium-heatbox.git
 cd cesium-heatbox
+
+# 依存関係をインストール
 npm install
+```
+
+## 開発コマンド
+
+```bash
+# 開発サーバーを起動
+npm run dev
+
+# ビルド（全形式）
+npm run build
+
+# ESMビルドのみ
+npm run build:esm
+
+# UMDビルドのみ
 npm run build:umd
+
+# 型定義生成
+npm run build:types
+
+# ウォッチモード
+npm run build:watch
+
+# テスト実行
+npm test
+
+# テスト（ウォッチモード）
+npm run test:watch
+
+# カバレッジ付きテスト
+npm run test:coverage
+
+# リンティング
+npm run lint
+npm run lint:fix
+
+# 型チェック
+npm run type-check
+
+# ベンチマーク
+npm run benchmark
+
+# ドキュメント生成
+npm run docs
+
+# クリーンアップ
+npm run clean
 ```
 
-### CDN経由
-```html
-<script src="https://raw.githubusercontent.com/hiro-nyon/cesium-heatbox/main/dist/cesium-heatbox.umd.min.js"></script>
+## プロジェクト構造
+
+```
+cesium-heatbox/
+├── src/                    # ソースコード
+│   ├── index.js           # エントリーポイント
+│   ├── Heatbox.js         # メインクラス
+│   ├── core/              # コア機能
+│   │   ├── CoordinateTransformer.js
+│   │   ├── VoxelGrid.js
+│   │   ├── DataProcessor.js
+│   │   └── VoxelRenderer.js
+│   └── utils/             # ユーティリティ
+│       ├── constants.js
+│       ├── validation.js
+│       └── sampleData.js
+├── test/                  # テストファイル
+├── examples/              # 使用例
+├── docs/                  # ドキュメント
+├── types/                 # TypeScript型定義
+└── dist/                  # ビルド出力
 ```
 
-Peer Dependency として Cesium を別途インストールしてください。
+## 開発ガイドライン
 
-## 使い方（基本）
+### コーディング規約
+
+- ESLint Standard Style を使用
+- JSDoc形式でドキュメントを記述
+- 関数名は動詞で始める
+- 定数は UPPER_SNAKE_CASE
+- クラス名は PascalCase
+
+### コミットメッセージ
+
+```
+type(scope): description
+
+feat(core): add new voxel rendering algorithm
+fix(utils): handle edge case in coordinate transformation
+docs(api): update API documentation
+test(heatbox): add comprehensive test cases
+```
+
+### ブランチ戦略
+
+- `main`: 安定版
+- `develop`: 開発版
+- `feature/*`: 新機能開発
+- `hotfix/*`: 緊急修正
+
+## テスト
+
+### テストの実行
+
+```bash
+# 全テストを実行
+npm test
+
+# 特定のテストファイルを実行
+npm test -- Heatbox.test.js
+
+# カバレッジレポートを生成
+npm run test:coverage
+```
+
+### テストの書き方
+
 ```javascript
-import Heatbox from 'cesium-heatbox';
-
-// 1) Cesium Viewer の用意
-const viewer = new Cesium.Viewer('cesiumContainer');
-
-// 2) Heatbox を初期化（v0.1.5）
-const heatbox = new Heatbox(viewer, {
-  // v0.1.4: voxelSize を省略して autoVoxelSize で自動決定も可能
-  // voxelSize: 20,      // 明示指定する場合はコメント解除
-  autoVoxelSize: true,   // 自動ボクセルサイズ決定
-  opacity: 0.8,          // データボクセル不透明度
-  emptyOpacity: 0.03,    // 空ボクセル不透明度
-  showOutline: true,     // 枠線表示
-  showEmptyVoxels: false,// 空ボクセル描画
-  wireframeOnly: false,  // 枠線のみ表示（v0.1.2）
-  heightBased: false,    // 高さベース表現（v0.1.2）
-  outlineWidth: 2,       // 枠線の太さ（v0.1.2）
-  // v0.1.5: デバッグ境界表示を明示制御
-  debug: { showBounds: false },
-  // v0.1.5: 知覚均等カラーマップ/発散配色/TopN強調
-  colorMap: 'custom',    // 'viridis' | 'inferno'
-  diverging: false,
-  divergingPivot: 0,
-  highlightTopN: null,
-  highlightStyle: { outlineWidth: 4, boostOpacity: 0.2 }
+describe('MyClass', () => {
+  let instance;
+  
+  beforeEach(() => {
+    instance = new MyClass();
+  });
+  
+  test('should do something', () => {
+    const result = instance.doSomething();
+    expect(result).toBe(expected);
+  });
 });
-
-// 3) エンティティからヒートマップ生成（非同期）
-const entities = viewer.entities.values;
-const stats = await heatbox.createFromEntities(entities);
-console.log('統計', stats);
-
-// 4) 表示切替・クリアなど
-heatbox.setVisible(true);
-// heatbox.clear();
-// heatbox.destroy();
 ```
 
-## オプション一覧（v0.1.5対応）
-- `voxelSize` number（既定: 20）
-- `opacity` number 0–1（既定: 0.8）
-- `emptyOpacity` number 0–1（既定: 0.03）
-- `showOutline` boolean（既定: true）
-- `showEmptyVoxels` boolean（既定: false）
-- `minColor` [r,g,b]（既定: [0,32,255]）
-- `maxColor` [r,g,b]（既定: [255,64,0]）
-- `maxRenderVoxels` number（描画上限）
-- **`wireframeOnly` boolean（v0.1.2新機能）** - 枠線のみ表示
-- **`heightBased` boolean（v0.1.2新機能）** - 密度を高さで表現
-- **`outlineWidth` number（v0.1.2新機能）** - 枠線の太さ（既定: 2）
-- **`debug` boolean | { showBounds?: boolean }（v0.1.3→v0.1.5）** - ログ制御と境界表示
-- **`autoVoxelSize` boolean（v0.1.4新機能）** - `voxelSize` 未指定時に自動決定
-- **`colorMap` 'custom'|'viridis'|'inferno'（v0.1.5）** - 知覚均等カラーマップ
-- **`diverging` boolean / `divergingPivot` number（v0.1.5）** - 発散配色（青-白-赤）
-- **`highlightTopN` number|null / `highlightStyle`（v0.1.5）** - 上位Nボクセルを強調
-- `batchMode` は v0.1.5 で非推奨（互換のため受理するが無視）
+## デバッグ
 
-更新は `heatbox.updateOptions({ ... })` で反映できます。
+### ブラウザでのデバッグ
 
-## 統計情報
-`getStatistics()` で取得できる主な項目:
-- `totalVoxels` 総ボクセル数
-- `renderedVoxels` 実際に描画されたボクセル数（v0.1.3追加）
-- `nonEmptyVoxels` データ有りボクセル数
-- `emptyVoxels` 空ボクセル数
-- `totalEntities` 総エンティティ数
-- `minCount` / `maxCount` / `averageCount`
+```bash
+# 開発サーバーを起動
+npm run dev
 
-## TypeScript
-型定義（`types/index.d.ts`）を同梱しています。ESM 環境でそのまま利用可能です。
+# ブラウザで http://localhost:8080 にアクセス
+```
 
-## 対応バンドル形式
-- ES Modules: `import Heatbox from 'cesium-heatbox'`
-- UMD: `<script src=".../cesium-heatbox.umd.min.js"></script>` → `window.CesiumHeatbox`
+### Node.js でのデバッグ
 
-## 次のステップ
-- 基本コードと UI 操作例: [[Examples]]
-- 詳細 API: [[API-Reference]]
+```bash
+# Node.js デバッガーで実行
+node --inspect-brk node_modules/.bin/jest --runInBand
+
+# Chrome DevTools で chrome://inspect にアクセス
+```
+
+## ビルド
+
+### 開発ビルド
+
+```bash
+npm run build:esm
+```
+
+### 本番ビルド
+
+```bash
+npm run build
+```
+
+出力ファイル:
+- `dist/cesium-heatbox.js` - ESM開発版
+- `dist/cesium-heatbox.min.js` - ESM本番版
+- `dist/cesium-heatbox.umd.js` - UMD開発版
+- `dist/cesium-heatbox.umd.min.js` - UMD本番版
+
+## リリース
+
+### バージョン管理
+
+```bash
+# パッチバージョンを上げる
+npm version patch
+
+# マイナーバージョンを上げる
+npm version minor
+
+# メジャーバージョンを上げる
+npm version major
+
+# リリースタグをプッシュ
+git push origin main --tags
+```
+
+### 自動リリース
+
+GitHub Actions により、タグがプッシュされると自動的に:
+1. テストが実行される
+2. ビルドが行われる
+3. NPMに公開される
+4. GitHub Releasesが作成される
+
+## トラブルシューティング
+
+### よくある問題
+
+#### `npm install` が失敗する
+
+**問題**: 依存関係の競合エラー
+```
+npm ERR! code ERESOLVE
+npm ERR! ERESOLVE unable to resolve dependency tree
+```
+
+**解決方法**:
+```bash
+# 1. キャッシュをクリア
+npm cache clean --force
+
+# 2. node_modulesとpackage-lock.jsonを削除
+rm -rf node_modules package-lock.json
+
+# 3. 再インストール
+npm install
+```
+
+#### ESLint設定の問題
+
+**問題**: ESLintの設定ファイルの形式が古い
+```
+Error: ESLint configuration in eslint.config.js is invalid
+```
+
+**解決方法**:
+- ESLint 8.x系を使用（9.x系は非対応）
+- `.eslintrc.js`形式を使用（フラット設定は未対応）
+
+#### Cesiumの型定義の問題
+
+**問題**: `@types/cesium`パッケージの警告
+```
+warn deprecated @types/cesium@1.70.4: This is a stub types definition. 
+cesium provides its own type definitions, so you don't need this installed.
+```
+
+**解決方法**:
+```bash
+# @types/cesiumを削除（CesiumJS本体が型定義を提供）
+npm uninstall @types/cesium
+```
+
+#### テストが失敗する
+
+**問題**: Jest設定の問題
+```
+Unknown option "moduleNameMapping" with value
+```
+
+**解決方法**:
+- `jest.config.js`で`moduleNameMapping`を`moduleNameMapper`に修正
+
+**問題**: テストファイルのimportパスエラー
+```
+Cannot find module '../src/core/CoordinateTransformer.js'
+```
+
+**解決方法**:
+- 相対パスを正しく設定（`../../src/core/...`）
+
+**問題**: Cesiumオブジェクトの未定義エラー
+```
+TypeError: Cesium.Cartesian3 is not a constructor
+```
+
+**解決方法**:
+- `test/setup.js`でCesiumのモックを適切に設定
+
+## サポート
+
+問題が発生した場合は、以下の方法でサポートを受けられます:
+
+1. [GitHub Issues](https://github.com/hiro-nyon/cesium-heatbox/issues) で報告
+2. [Discussion](https://github.com/hiro-nyon/cesium-heatbox/discussions) で質問
+3. メールでの問い合わせ
+
+## コントリビューション
+
+1. このリポジトリをフォーク
+2. 新しいブランチを作成 (`git checkout -b feature/amazing-feature`)
+3. 変更をコミット (`git commit -m 'Add amazing feature'`)
+4. ブランチをプッシュ (`git push origin feature/amazing-feature`)
+5. Pull Request を作成
+
+詳細は [CONTRIBUTING.md](contributing.md) を参照してください。
