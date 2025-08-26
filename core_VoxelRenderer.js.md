@@ -325,13 +325,9 @@ export class VoxelRenderer {
    * @returns {Cesium.Color} 計算された色
    */
   interpolateColor(normalizedDensity, rawValue = null) {
-    // v0.1.5: 二極性配色対応（pivot<=0 の場合は安全にフォールバック）
+    // v0.1.5: 二極性配色対応
     if (this.options.diverging && rawValue !== null) {
-      const pivot = typeof this.options.divergingPivot === 'number' ? this.options.divergingPivot : 0;
-      if (pivot > 0) {
-        return this._interpolateDivergingColor(rawValue);
-      }
-      // pivot が 0 以下の場合は従来の補間にフォールバック
+      return this._interpolateDivergingColor(rawValue);
     }
     
     // v0.1.5: カラーマップ対応
