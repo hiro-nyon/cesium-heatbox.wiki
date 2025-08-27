@@ -13,7 +13,7 @@ This documentation is auto-generated from JSDoc comments in the source code.
 ## Version Information
 
 - **Current Version**: 0.1.7
-- **Last Updated**: 2025-08-26
+- **Last Updated**: 2025-08-27
 - **Generated From**: JSDoc → Markdown conversion
 
 ## Quick Links
