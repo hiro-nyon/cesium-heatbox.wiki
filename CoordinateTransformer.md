@@ -1,39 +1,88 @@
-# Class: CoordinateTransformer
+# Class: CoordinateTransformer（CoordinateTransformerクラス）
 
-座標変換機能を提供するクラス
+[English](#english) | [日本語](#日本語)
 
-## Constructor
+## English
 
-### new CoordinateTransformer()
+> English translation pending. See Japanese section below.
 
-## Methods
+### Constructor
 
-### (static) calculateBounds(entities) → {Object}
+#### new CoordinateTransformer()
 
-エンティティ配列から3D境界を計算
+### Methods
 
-| Name | Type | Description |
-|---|---|---|
-| entities | Array | エンティティ配列 |
+#### (static) calculateBounds(entities) → {Object}
 
-### (static) coordinateToCartesian3(lon, lat, alt) → {Cesium.Cartesian3}
-
-地理座標をCesium Cartesian3に変換
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
-| lon | number | 経度 |
-| lat | number | 緯度 |
-| alt | number | 高度 |
+| entities | Array | Entity array / エンティティ配列 |
 
-### (static) voxelIndexToCoordinate(x, y, z, bounds, grid) → {Object}
+#### (static) coordinateToCartesian3(lon, lat, alt) → {Cesium.Cartesian3}
 
-ボクセルインデックスを地理座標（中心位置）に変換
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
-| x | number | X軸ボクセルインデックス |
-| y | number | Y軸ボクセルインデックス |
-| z | number | Z軸ボクセルインデックス |
-| bounds | Object | 境界情報 |
-| grid | Object | グリッド情報 |
+| lon | number | Longitude / 経度 |
+| lat | number | Latitude / 緯度 |
+| alt | number | Altitude / 高度 |
+
+#### (static) voxelIndexToCoordinate(x, y, z, bounds, grid) → {Object}
+
+> English translation pending. See Japanese section below.
+
+| Name | Type | Description |
+|---|---|---|
+| x | number | X-axis voxel index / X軸ボクセルインデックス |
+| y | number | Y-axis voxel index / Y軸ボクセルインデックス |
+| z | number | Z-axis voxel index / Z軸ボクセルインデックス |
+| bounds | Object | Bounds info / 境界情報 |
+| grid | Object | Grid info / グリッド情報 |
+
+
+## 日本語
+
+Class providing coordinate transformation utilities.
+座標変換機能を提供するクラス。
+
+### コンストラクタ
+
+#### new CoordinateTransformer()
+
+### メソッド
+
+#### (static) calculateBounds(entities) → {Object}
+
+Calculate 3D bounds from an entity array.
+エンティティ配列から 3D 境界を計算します。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| entities | Array | Entity array / エンティティ配列 |
+
+#### (static) coordinateToCartesian3(lon, lat, alt) → {Cesium.Cartesian3}
+
+Convert geographic coordinates to Cesium Cartesian3.
+地理座標を Cesium Cartesian3 に変換します。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| lon | number | Longitude / 経度 |
+| lat | number | Latitude / 緯度 |
+| alt | number | Altitude / 高度 |
+
+#### (static) voxelIndexToCoordinate(x, y, z, bounds, grid) → {Object}
+
+Convert voxel indices to geographic coordinates (cell center).
+ボクセルインデックスを地理座標（中心位置）に変換します。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| x | number | X-axis voxel index / X軸ボクセルインデックス |
+| y | number | Y-axis voxel index / Y軸ボクセルインデックス |
+| z | number | Z-axis voxel index / Z軸ボクセルインデックス |
+| bounds | Object | Bounds info / 境界情報 |
+| grid | Object | Grid info / グリッド情報 |

@@ -1,78 +1,81 @@
-# Class: Heatbox
+# Class: Heatbox（Heatboxクラス）
 
-CesiumJS Heatbox メインクラス
-3Dボクセルベースのヒートマップ可視化を提供
+[English](#english) | [日本語](#日本語)
 
-## Constructor
+## English
 
-### new Heatbox(viewer, options)
+> English translation pending. See Japanese section below.
 
-## Methods
+### Constructor
 
-### clear()
+#### new Heatbox(viewer, options)
 
-ヒートマップをクリア
+### Methods
 
-### (async) createFromEntities(entities) → {Promise.<Object>}
+#### clear()
 
-エンティティからヒートマップを作成（非同期API）
+> English translation pending. See Japanese section below.
 
-| Name | Type | Description |
-|---|---|---|
-| entities | Array.<Cesium.Entity> | 対象エンティティ配列 |
+#### (async) createFromEntities(entities) → {Promise.<Object>}
 
-### destroy()
-
-インスタンスを破棄し、イベントリスナーを解放
-
-### getBounds() → {Object|null}
-
-境界情報を取得
-
-### getDebugInfo() → {Object}
-
-デバッグ情報を取得
-
-### getOptions() → {Object}
-
-現在のオプションを取得
-
-### getStatistics() → {Object|null}
-
-統計情報を取得
-
-### setData(entities)
-
-ヒートマップデータを設定し、描画を実行
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
-| entities | Array.<Cesium.Entity> | 対象エンティティ配列 |
+| entities | Array.<Cesium.Entity> | Target entities array / 対象エンティティ配列 |
 
-### setVisible(show)
+#### destroy()
 
-表示/非表示を切り替え
+> English translation pending. See Japanese section below.
+
+#### getBounds() → {Object|null}
+
+> English translation pending. See Japanese section below.
+
+#### getDebugInfo() → {Object}
+
+> English translation pending. See Japanese section below.
+
+#### getOptions() → {Object}
+
+> English translation pending. See Japanese section below.
+
+#### getStatistics() → {Object|null}
+
+> English translation pending. See Japanese section below.
+
+#### setData(entities)
+
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
-| show | boolean | 表示する場合はtrue |
+| entities | Array.<Cesium.Entity> | Target entities array / 対象エンティティ配列 |
 
-### updateOptions(newOptions)
+#### setVisible(show)
 
-オプションを更新
-
-| Name | Type | Description |
-|---|---|---|
-| newOptions | Object | 新しいオプション |
-
-### (static) filterEntities(entities, predicate) → {Array.<Cesium.Entity>}
-
-エンティティ配列をフィルタ（ユーティリティ, 静的メソッド）
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
-| entities | Array.<Cesium.Entity> | エンティティ配列 |
-| predicate | function | フィルタ関数 |
+| show | boolean | true to show / 表示する場合は true |
+
+#### updateOptions(newOptions)
+
+> English translation pending. See Japanese section below.
+
+| Name | Type | Description |
+|---|---|---|
+| newOptions | Object | New options / 新しいオプション |
+
+#### (static) filterEntities(entities, predicate) → {Array.<Cesium.Entity>}
+
+> English translation pending. See Japanese section below.
+
+| Name | Type | Description |
+|---|---|---|
+| entities | Array.<Cesium.Entity> | Entity array / エンティティ配列 |
+| predicate | function | Predicate function / フィルタ関数 |
 
 
 ## Quick Start Example
@@ -104,3 +107,93 @@ const options = {
   outlineOpacity: 0.8   // Outline transparency
 };
 ```
+
+## 日本語
+
+Main class of CesiumJS Heatbox.
+Provides 3D voxel-based heatmap visualization in CesiumJS environments.
+
+CesiumJS Heatbox メインクラス。
+CesiumJS 環境で 3D ボクセルベースのヒートマップ可視化を提供します。
+
+### コンストラクタ
+
+#### new Heatbox(viewer, options)
+
+### メソッド
+
+#### clear()
+
+Clear the heatmap and internal state.
+ヒートマップと内部状態をクリアします。
+
+#### (async) createFromEntities(entities) → {Promise.<Object>}
+
+Create heatmap from entities (async).
+エンティティからヒートマップを作成（非同期 API）。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| entities | Array.<Cesium.Entity> | Target entities array / 対象エンティティ配列 |
+
+#### destroy()
+
+Destroy the instance and release event listeners.
+インスタンスを破棄し、イベントリスナーを解放します。
+
+#### getBounds() → {Object|null}
+
+Get bounds info if available.
+境界情報を取得します（未作成の場合は null）。
+
+#### getDebugInfo() → {Object}
+
+Get debug information.
+デバッグ情報を取得します。
+
+#### getOptions() → {Object}
+
+Get current options.
+現在のオプションを取得します。
+
+#### getStatistics() → {Object|null}
+
+Get statistics if available.
+統計情報を取得します（未作成の場合は null）。
+
+#### setData(entities)
+
+Set heatmap data and render.
+ヒートマップデータを設定し、描画を実行します。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| entities | Array.<Cesium.Entity> | Target entities array / 対象エンティティ配列 |
+
+#### setVisible(show)
+
+Toggle visibility.
+表示/非表示を切り替えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| show | boolean | true to show / 表示する場合は true |
+
+#### updateOptions(newOptions)
+
+Update options and re-render if applicable.
+オプションを更新し、必要に応じて再描画します。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| newOptions | Object | New options / 新しいオプション |
+
+#### (static) filterEntities(entities, predicate) → {Array.<Cesium.Entity>}
+
+Filter entity array (utility static method).
+エンティティ配列をフィルタします（ユーティリティ・静的メソッド）。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| entities | Array.<Cesium.Entity> | Entity array / エンティティ配列 |
+| predicate | function | Predicate function / フィルタ関数 |

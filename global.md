@@ -1,63 +1,66 @@
 # Global
 
-## Constructor
+[English](#english) | [日本語](#日本語)
 
-### (constant) COLOR_CONSTANTS
+## English
 
-## Methods
+### Constructor
 
-### (constant) COLOR_CONSTANTS
+#### (constant) COLOR_CONSTANTS
 
-色分け関連定数
+### Methods
 
-### (constant) COORDINATE_CONSTANTS
+#### (constant) COLOR_CONSTANTS
 
-座標変換定数
+> English translation pending. See Japanese section below.
 
-### (constant) DEFAULT_OPTIONS
+#### (constant) COORDINATE_CONSTANTS
 
-デフォルト設定値
+> English translation pending. See Japanese section below.
 
-### (constant) DEFAULT_STATISTICS
+#### (constant) DEFAULT_OPTIONS
 
-統計情報のデフォルト値
+> English translation pending. See Japanese section below.
 
-### (constant) ERROR_MESSAGES
+#### (constant) DEFAULT_STATISTICS
 
-エラーメッセージ
+> English translation pending. See Japanese section below.
 
-### (constant) LOG_LEVELS
+#### (constant) ERROR_MESSAGES
 
-ログレベル定数
+> English translation pending. See Japanese section below.
 
-### (constant) Logger
+#### (constant) LOG_LEVELS
 
-ログ出力の共通ユーティリティ
+> English translation pending. See Japanese section below.
 
-### (constant) PERFORMANCE_LIMITS
+#### (constant) Logger
 
-パフォーマンス制限値
+> English translation pending. See Japanese section below.
 
-### (constant) VERSION
+#### (constant) PERFORMANCE_LIMITS
 
-ライブラリのメタ情報
+> English translation pending. See Japanese section below.
 
-### (constant) log
+#### (constant) VERSION
 
-下位互換のためのラッパー関数群
-既存のconsole.log置き換え用
+> English translation pending. See Japanese section below.
 
-### calculateDataRange(bounds) → {Object}
+#### (constant) log
 
-境界からデータ範囲を計算
+> English translation pending. See Japanese section below.
+
+#### calculateDataRange(bounds) → {Object}
+
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
 | bounds | Object | 境界情報 |
 
-### createBoundsFromCenter(centerLon, centerLat, centerAlt, sizeMeters) → {Object}
+#### createBoundsFromCenter(centerLon, centerLat, centerAlt, sizeMeters) → {Object}
 
-指定された中心点とサイズから境界を生成
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
@@ -66,18 +69,18 @@
 | centerAlt | number | 中心高度 |
 | sizeMeters | number | 一辺のサイズ（メートル） |
 
-### estimateInitialVoxelSize(bounds, entityCount) → {number}
+#### estimateInitialVoxelSize(bounds, entityCount) → {number}
 
-データ範囲に基づいて初期ボクセルサイズを推定
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
-| bounds | Object | 境界情報 |
-| entityCount | number | エンティティ数 |
+| bounds | Object | Bounds info / 境界情報 |
+| entityCount | number | Number of entities / エンティティ数 |
 
-### generateTestEntities(viewer, bounds, count) → {Array}
+#### generateTestEntities(viewer, bounds, count) → {Array}
 
-指定された範囲内にランダムなテストエンティティを生成
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
@@ -85,74 +88,248 @@
 | bounds | Object | 生成範囲 {minLon, maxLon, minLat, maxLat, minAlt, maxAlt} |
 | count | number | 生成数（デフォルト: 500） |
 
-### getAllEntities(viewer) → {Array}
+#### getAllEntities(viewer) → {Array}
 
-指定されたviewerの全エンティティを取得
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
 | viewer | Object | CesiumJS Viewer |
 
-### getEnvironmentInfo() → {Object}
+#### getEnvironmentInfo() → {Object}
 
-環境情報を取得
+> English translation pending. See Japanese section below.
 
-### getLogLevel()
+#### getLogLevel()
 
-現在のログレベルを決定
-NODE_ENV=production では ERROR と WARN のみ
-DEBUG=true または NODE_ENV=development では全レベル出力
+> English translation pending. See Japanese section below.
 
-### getTokyoStationBounds() → {Object}
+#### getTokyoStationBounds() → {Object}
 
-東京駅周辺の境界を取得
+> English translation pending. See Japanese section below.
 
-### hasValidPosition(entity) → {boolean}
+#### hasValidPosition(entity) → {boolean}
 
-エンティティが有効な位置情報を持つかチェック
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
 | entity | Object | Cesium Entity |
 
-### isValidEntities(entities) → {boolean}
+#### isValidEntities(entities) → {boolean}
 
-エンティティ配列が有効かチェック
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
-| entities | Array | エンティティ配列 |
+| entities | Array | Entity array / エンティティ配列 |
 
-### isValidViewer(viewer) → {boolean}
+#### isValidViewer(viewer) → {boolean}
 
-CesiumJS Viewerが有効かチェック
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
 | viewer | Object | CesiumJS Viewer |
 
-### isValidVoxelSize(voxelSize) → {boolean}
+#### isValidVoxelSize(voxelSize) → {boolean}
 
-ボクセルサイズが有効かチェック
-
-| Name | Type | Description |
-|---|---|---|
-| voxelSize | number | ボクセルサイズ |
-
-### validateAndNormalizeOptions(options) → {Object}
-
-オプションを検証して正規化
-v0.1.5: batchMode非推奨化と新機能バリデーションを追加
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
-| options | Object | ユーザー指定のオプション |
+| voxelSize | number | Voxel size / ボクセルサイズ |
 
-### validateVoxelCount(totalVoxels, voxelSize) → {Object}
+#### validateAndNormalizeOptions(options) → {Object}
 
-処理するボクセル数が制限内かチェック
+> English translation pending. See Japanese section below.
 
 | Name | Type | Description |
 |---|---|---|
-| totalVoxels | number | 総ボクセル数 |
-| voxelSize | number | ボクセルサイズ |
+| options | Object | User-specified options / ユーザー指定のオプション |
+
+#### validateVoxelCount(totalVoxels, voxelSize) → {Object}
+
+> English translation pending. See Japanese section below.
+
+| Name | Type | Description |
+|---|---|---|
+| totalVoxels | number | Total voxels / 総ボクセル数 |
+| voxelSize | number | Voxel size / ボクセルサイズ |
+
+
+## 日本語
+
+### コンストラクタ
+
+#### (constant) COLOR_CONSTANTS
+
+### メソッド
+
+#### (constant) COLOR_CONSTANTS
+
+Color-related constants.
+色分け関連定数。
+
+#### (constant) COORDINATE_CONSTANTS
+
+Coordinate-related constants.
+座標変換定数。
+
+#### (constant) DEFAULT_OPTIONS
+
+Default option values.
+デフォルト設定値。
+
+#### (constant) DEFAULT_STATISTICS
+
+Default statistics values.
+統計情報のデフォルト値。
+
+#### (constant) ERROR_MESSAGES
+
+Error message strings.
+エラーメッセージ。
+
+#### (constant) LOG_LEVELS
+
+Log level constants.
+ログレベル定数。
+
+#### (constant) Logger
+
+Common logging utility.
+ログ出力の共通ユーティリティ。
+
+#### (constant) PERFORMANCE_LIMITS
+
+Performance limits.
+パフォーマンス制限値。
+
+#### (constant) VERSION
+
+Library metadata.
+ライブラリのメタ情報。
+
+#### (constant) log
+
+Wrapper functions for backward compatibility.
+既存の console.log 置き換え用のラッパー関数群。
+
+#### calculateDataRange(bounds) → {Object}
+
+境界からデータ範囲を計算
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| bounds | Object | 境界情報 |
+
+#### createBoundsFromCenter(centerLon, centerLat, centerAlt, sizeMeters) → {Object}
+
+指定された中心点とサイズから境界を生成
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| centerLon | number | 中心経度 |
+| centerLat | number | 中心緯度 |
+| centerAlt | number | 中心高度 |
+| sizeMeters | number | 一辺のサイズ（メートル） |
+
+#### estimateInitialVoxelSize(bounds, entityCount) → {number}
+
+Estimate initial voxel size based on data range.
+データ範囲に基づいて初期ボクセルサイズを推定します。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| bounds | Object | Bounds info / 境界情報 |
+| entityCount | number | Number of entities / エンティティ数 |
+
+#### generateTestEntities(viewer, bounds, count) → {Array}
+
+指定された範囲内にランダムなテストエンティティを生成
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| viewer | Object | CesiumJS Viewer |
+| bounds | Object | 生成範囲 {minLon, maxLon, minLat, maxLat, minAlt, maxAlt} |
+| count | number | 生成数（デフォルト: 500） |
+
+#### getAllEntities(viewer) → {Array}
+
+指定されたviewerの全エンティティを取得
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| viewer | Object | CesiumJS Viewer |
+
+#### getEnvironmentInfo() → {Object}
+
+Get environment information.
+環境情報を取得します。
+
+#### getLogLevel()
+
+Determine current log level.
+現在のログレベルを決定します。
+NODE_ENV=production では ERROR と WARN のみ、DEBUG=true または NODE_ENV=development では全レベル出力。
+
+#### getTokyoStationBounds() → {Object}
+
+東京駅周辺の境界を取得
+
+#### hasValidPosition(entity) → {boolean}
+
+Check whether an entity has a valid position.
+エンティティが有効な位置情報を持つかチェックします。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| entity | Object | Cesium Entity |
+
+#### isValidEntities(entities) → {boolean}
+
+Check whether the entity array is valid.
+エンティティ配列が有効かチェックします。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| entities | Array | Entity array / エンティティ配列 |
+
+#### isValidViewer(viewer) → {boolean}
+
+Check whether a CesiumJS Viewer is valid.
+CesiumJS Viewerが有効かチェックします。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| viewer | Object | CesiumJS Viewer |
+
+#### isValidVoxelSize(voxelSize) → {boolean}
+
+Check whether the voxel size is valid.
+ボクセルサイズが有効かチェックします。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| voxelSize | number | Voxel size / ボクセルサイズ |
+
+#### validateAndNormalizeOptions(options) → {Object}
+
+Validate and normalize options.
+オプションを検証して正規化します。
+v0.1.5: batchMode 非推奨化と新機能バリデーションを追加。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| options | Object | User-specified options / ユーザー指定のオプション |
+
+#### validateVoxelCount(totalVoxels, voxelSize) → {Object}
+
+Validate that total voxel count is within limits.
+処理するボクセル数が制限内かチェックします。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| totalVoxels | number | Total voxels / 総ボクセル数 |
+| voxelSize | number | Voxel size / ボクセルサイズ |
