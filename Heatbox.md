@@ -28,6 +28,19 @@
 
 > English translation pending. See Japanese section below.
 
+#### dispose()
+
+> English translation pending. See Japanese section below.
+
+#### (async) fitView(bounds, options) → {Promise}
+
+> English translation pending. See Japanese section below.
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| bounds | Object | null | Target bounds (optional, uses current data bounds if not provided) / 対象境界 |
+| options | Object |  | Fit view options / フィットビューオプション |
+
 #### getBounds() → {Object|null}
 
 > English translation pending. See Japanese section below.
@@ -44,7 +57,7 @@
 
 > English translation pending. See Japanese section below.
 
-#### setData(entities)
+#### (async) setData(entities)
 
 > English translation pending. See Japanese section below.
 
@@ -141,6 +154,21 @@ Create heatmap from entities (async).
 Destroy the instance and release event listeners.
 インスタンスを破棄し、イベントリスナーを解放します。
 
+#### dispose()
+
+Alias for destroy() to match examples and tests.
+互換性のための別名。destroy() を呼び出します。
+
+#### (async) fitView(bounds, options) → {Promise}
+
+Fit view to data bounds with smart camera positioning.
+データ境界にスマートなカメラ位置でビューをフィットします。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| bounds | Object | null | Target bounds (optional, uses current data bounds if not provided) / 対象境界 |
+| options | Object |  | Fit view options / フィットビューオプション |
+
 #### getBounds() → {Object|null}
 
 Get bounds info if available.
@@ -158,10 +186,10 @@ Get current options.
 
 #### getStatistics() → {Object|null}
 
-Get statistics if available.
+Get statistics information.
 統計情報を取得します（未作成の場合は null）。
 
-#### setData(entities)
+#### (async) setData(entities)
 
 Set heatmap data and render.
 ヒートマップデータを設定し、描画を実行します。

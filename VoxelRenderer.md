@@ -25,6 +25,10 @@
 | voxelInfo | Object | Voxel info / ボクセル情報 |
 | voxelKey | string | Voxel key / ボクセルキー |
 
+#### getSelectionStats() → {Object|null}
+
+> English translation pending. See Japanese section below.
+
 #### interpolateColor(normalizedDensity, rawValueopt) → {Cesium.Color}
 
 > English translation pending. See Japanese section below.
@@ -78,6 +82,11 @@ Create description HTML for a voxel.
 |---|---|---|
 | voxelInfo | Object | Voxel info / ボクセル情報 |
 | voxelKey | string | Voxel key / ボクセルキー |
+
+#### getSelectionStats() → {Object|null}
+
+Get selection statistics.
+選択統計を取得します。
 
 #### interpolateColor(normalizedDensity, rawValueopt) → {Cesium.Color}
 

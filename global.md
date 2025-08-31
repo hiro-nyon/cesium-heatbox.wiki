@@ -26,6 +26,10 @@
 
 > English translation pending. See Japanese section below.
 
+#### (constant) DEVICE_TIER_RANGES
+
+> English translation pending. See Japanese section below.
+
 #### (constant) ERROR_MESSAGES
 
 > English translation pending. See Japanese section below.
@@ -50,6 +54,14 @@
 
 > English translation pending. See Japanese section below.
 
+#### applyAutoRenderBudget(options) → {Object}
+
+> English translation pending. See Japanese section below.
+
+| Name | Type | Description |
+|---|---|---|
+| options | Object | 設定オプション |
+
 #### calculateDataRange(bounds) → {Object}
 
 > English translation pending. See Japanese section below.
@@ -69,7 +81,11 @@
 | centerAlt | number | 中心高度 |
 | sizeMeters | number | 一辺のサイズ（メートル） |
 
-#### estimateInitialVoxelSize(bounds, entityCount) → {number}
+#### detectDeviceTier() → {Object}
+
+> English translation pending. See Japanese section below.
+
+#### estimateInitialVoxelSize(bounds, entityCount, options) → {number}
 
 > English translation pending. See Japanese section below.
 
@@ -77,6 +93,35 @@
 |---|---|---|
 | bounds | Object | Bounds info / 境界情報 |
 | entityCount | number | Number of entities / エンティティ数 |
+| options | Object | Calculation options / 計算オプション |
+
+#### estimateVoxelSizeBasic(bounds, entityCount) → {number}
+
+> English translation pending. See Japanese section below.
+
+| Name | Type | Description |
+|---|---|---|
+| bounds | Object | Bounds info / 境界情報 |
+| entityCount | number | Number of entities / エンティティ数 |
+
+#### estimateVoxelSizeByOccupancy(bounds, entityCount, options) → {number}
+
+> English translation pending. See Japanese section below.
+
+| Name | Type | Description |
+|---|---|---|
+| bounds | Object | Bounds info / 境界情報 |
+| entityCount | number | Number of entities / エンティティ数 |
+| options | Object | Calculation options / 計算オプション |
+
+#### generateSampleData(total, config) → {Array.<Cesium.Entity>}
+
+> English translation pending. See Japanese section below.
+
+| Name | Type | Description |
+|---|---|---|
+| total | number | 総エンティティ数 |
+| config | Object | { clusters: Array<{ center:[lon,lat,alt], radius:number, density:number, count:number }> } |
 
 #### generateTestEntities(viewer, bounds, count) → {Array}
 
@@ -96,6 +141,10 @@
 |---|---|---|
 | viewer | Object | CesiumJS Viewer |
 
+#### getDeviceInfo() → {Object}
+
+> English translation pending. See Japanese section below.
+
 #### getEnvironmentInfo() → {Object}
 
 > English translation pending. See Japanese section below.
@@ -105,6 +154,10 @@
 > English translation pending. See Japanese section below.
 
 #### getTokyoStationBounds() → {Object}
+
+> English translation pending. See Japanese section below.
+
+#### getWebGLInfo() → {Object}
 
 > English translation pending. See Japanese section below.
 
@@ -186,6 +239,11 @@ Default option values.
 Default statistics values.
 統計情報のデフォルト値。
 
+#### (constant) DEVICE_TIER_RANGES
+
+Device tier constants
+端末ティア定数
+
 #### (constant) ERROR_MESSAGES
 
 Error message strings.
@@ -216,6 +274,15 @@ Library metadata.
 Wrapper functions for backward compatibility.
 既存の console.log 置き換え用のラッパー関数群。
 
+#### applyAutoRenderBudget(options) → {Object}
+
+Apply auto render budget to options
+Auto Render Budgetをオプションに適用
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| options | Object | 設定オプション |
+
 #### calculateDataRange(bounds) → {Object}
 
 境界からデータ範囲を計算
@@ -235,7 +302,12 @@ Wrapper functions for backward compatibility.
 | centerAlt | number | 中心高度 |
 | sizeMeters | number | 一辺のサイズ（メートル） |
 
-#### estimateInitialVoxelSize(bounds, entityCount) → {number}
+#### detectDeviceTier() → {Object}
+
+Detect device tier and return appropriate maxRenderVoxels
+端末ティアを検出し、適切なmaxRenderVoxelsを返す
+
+#### estimateInitialVoxelSize(bounds, entityCount, options) → {number}
 
 Estimate initial voxel size based on data range.
 データ範囲に基づいて初期ボクセルサイズを推定します。
@@ -244,6 +316,38 @@ Estimate initial voxel size based on data range.
 |---|---|---|
 | bounds | Object | Bounds info / 境界情報 |
 | entityCount | number | Number of entities / エンティティ数 |
+| options | Object | Calculation options / 計算オプション |
+
+#### estimateVoxelSizeBasic(bounds, entityCount) → {number}
+
+Basic voxel size estimation (existing algorithm).
+基本的なボクセルサイズ推定（既存アルゴリズム）
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| bounds | Object | Bounds info / 境界情報 |
+| entityCount | number | Number of entities / エンティティ数 |
+
+#### estimateVoxelSizeByOccupancy(bounds, entityCount, options) → {number}
+
+Occupancy-based voxel size estimation with iterative approximation.
+占有率ベースのボクセルサイズ推定（反復近似）
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| bounds | Object | Bounds info / 境界情報 |
+| entityCount | number | Number of entities / エンティティ数 |
+| options | Object | Calculation options / 計算オプション |
+
+#### generateSampleData(total, config) → {Array.<Cesium.Entity>}
+
+Generate clustered sample entities without adding to a viewer.
+ビューアに追加せず、クラスター状のサンプルエンティティ配列を生成します。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| total | number | 総エンティティ数 |
+| config | Object | { clusters: Array<{ center:[lon,lat,alt], radius:number, density:number, count:number }> } |
 
 #### generateTestEntities(viewer, bounds, count) → {Array}
 
@@ -263,6 +367,11 @@ Estimate initial voxel size based on data range.
 |---|---|---|
 | viewer | Object | CesiumJS Viewer |
 
+#### getDeviceInfo() → {Object}
+
+Get device information
+端末情報を取得
+
 #### getEnvironmentInfo() → {Object}
 
 Get environment information.
@@ -277,6 +386,11 @@ NODE_ENV=production では ERROR と WARN のみ、DEBUG=true または NODE_ENV
 #### getTokyoStationBounds() → {Object}
 
 東京駅周辺の境界を取得
+
+#### getWebGLInfo() → {Object}
+
+Get WebGL capability information
+WebGL能力情報を取得
 
 #### hasValidPosition(entity) → {boolean}
 
