@@ -16,15 +16,6 @@
 
 > English translation pending. See Japanese section below.
 
-#### createVoxelDescription(voxelInfo, voxelKey) → {string}
-
-> English translation pending. See Japanese section below.
-
-| Name | Type | Description |
-|---|---|---|
-| voxelInfo | Object | Voxel info / ボクセル情報 |
-| voxelKey | string | Voxel key / ボクセルキー |
-
 #### getSelectionStats() → {Object|null}
 
 > English translation pending. See Japanese section below.
@@ -44,10 +35,10 @@
 
 | Name | Type | Description |
 |---|---|---|
-| voxelData | Map | Voxel data / ボクセルデータ |
-| bounds | Object | Bounds info / 境界情報 |
-| grid | Object | Grid info / グリッド情報 |
-| statistics | Object | Statistics / 統計情報 |
+| voxelData | Map | Voxel data map / ボクセルデータマップ |
+| bounds | Object | Spatial bounds / 空間境界 |
+| grid | Object | Grid configuration / グリッド設定 |
+| statistics | Object | Density statistics / 密度統計 |
 
 #### setVisible(show)
 
@@ -60,8 +51,14 @@
 
 ## 日本語
 
-Class responsible for 3D voxel rendering.
-3Dボクセルの描画を担当するクラス。
+VoxelRenderer - 3D voxel rendering orchestration class.
+3Dボクセル描画オーケストレーションクラス。
+
+v0.1.11-alpha: Refactored for Single Responsibility Principle (ADR-0009).
+Now serves as orchestrator delegating specialized tasks to:
+ColorCalculator, VoxelSelector, AdaptiveController, and GeometryRenderer.
+
+各専門クラスに特化タスクを委譲するオーケストレーション役に特化。
 
 ### コンストラクタ
 
@@ -72,16 +69,7 @@ Class responsible for 3D voxel rendering.
 #### clear()
 
 描画されたエンティティを全てクリア
-
-#### createVoxelDescription(voxelInfo, voxelKey) → {string}
-
-Create description HTML for a voxel.
-ボクセルの説明文を生成します。
-
-| 名前 | 型 | 説明 |
-|---|---|---|
-| voxelInfo | Object | Voxel info / ボクセル情報 |
-| voxelKey | string | Voxel key / ボクセルキー |
+v0.1.11-alpha: GeometryRendererに委譲 (ADR-0009 Phase 4)
 
 #### getSelectionStats() → {Object|null}
 
@@ -92,6 +80,7 @@ Get selection statistics.
 
 Interpolate color based on density (v0.1.5: color maps supported).
 密度に基づいて色を補間（v0.1.5: カラーマップ対応）。
+v0.1.11-alpha: ColorCalculatorに委譲 (ADR-0009 Phase 1)
 
 | 名前 | 型 | 属性 | 既定値 | 説明 |
 |---|---|---|---|---|
@@ -100,20 +89,41 @@ Interpolate color based on density (v0.1.5: color maps supported).
 
 #### render(voxelData, bounds, grid, statistics) → {number}
 
-Render voxel data (simple implementation).
-ボクセルデータを描画（シンプル実装）。
+Render voxel data - Orchestrated rendering process.
+ボクセルデータ描画 - オーケストレーション化された描画プロセス。
+
+v0.1.11-alpha: Fully orchestrated implementation (ADR-0009 Phase 5):
+
+**Process Flow**:
+1. **GeometryRenderer.clear()** - Clear existing entities
+2. **VoxelSelector.selectVoxels()** - Apply selection strategy if needed
+3. **For each voxel**: Delegate to `_renderSingleVoxel()` for orchestration:
+   - **AdaptiveController** - Calculate adaptive parameters
+   - **ColorCalculator** - Compute colors based on density  
+   - **GeometryRenderer** - Create voxel box, outlines, and polylines
+4. **Return count** - Number of successfully rendered voxels
+
+**実行フロー**:
+1. **GeometryRenderer.clear()** - 既存エンティティのクリア
+2. **VoxelSelector.selectVoxels()** - 必要に応じて選択戦略適用
+3. **各ボクセル**: `_renderSingleVoxel()` へのオーケストレーション委譲:
+   - **AdaptiveController** - 適応パラメータ計算
+   - **ColorCalculator** - 密度ベース色計算
+   - **GeometryRenderer** - ボクセルボックス・枠線・ポリライン作成
+4. **カウント返却** - 正常描画されたボクセル数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| voxelData | Map | Voxel data / ボクセルデータ |
-| bounds | Object | Bounds info / 境界情報 |
-| grid | Object | Grid info / グリッド情報 |
-| statistics | Object | Statistics / 統計情報 |
+| voxelData | Map | Voxel data map / ボクセルデータマップ |
+| bounds | Object | Spatial bounds / 空間境界 |
+| grid | Object | Grid configuration / グリッド設定 |
+| statistics | Object | Density statistics / 密度統計 |
 
 #### setVisible(show)
 
 Toggle visibility.
 表示/非表示を切り替えます。
+v0.1.11-alpha: GeometryRendererに委譲 (ADR-0009 Phase 5)
 
 | 名前 | 型 | 説明 |
 |---|---|---|
