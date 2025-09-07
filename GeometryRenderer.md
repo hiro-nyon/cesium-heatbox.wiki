@@ -4,7 +4,9 @@
 
 ## English
 
-> English translation pending. See Japanese section below.
+GeometryRenderer - 3D geometry rendering for VoxelRenderer
+Responsibilities:
+ADR-0009 Phase 4: VoxelRenderer responsibility separation
 
 ### Constructor
 
@@ -14,11 +16,11 @@
 
 #### clear()
 
-> English translation pending. See Japanese section below.
+Clear all managed entities
 
 #### createEdgePolylines(config) → {Array.<Cesium.Entity>}
 
-> English translation pending. See Japanese section below.
+Create edge polylines for thick outline emulation
 
 | Name | Type | Description |
 |---|---|---|
@@ -261,7 +263,7 @@ string
 
 #### createInsetOutline(config) → {Cesium.Entity}
 
-> English translation pending. See Japanese section below.
+Create inset outline for a voxel
 
 | Name | Type | Description |
 |---|---|---|
@@ -612,7 +614,7 @@ number
 
 #### createThickOutlineFrames(config) → {Array.<Cesium.Entity>}
 
-> English translation pending. See Japanese section below.
+Create thick outline frame structures
 
 | Name | Type | Description |
 |---|---|---|
@@ -903,7 +905,7 @@ string
 
 #### createVoxelBox(config) → {Cesium.Entity}
 
-> English translation pending. See Japanese section below.
+Create a voxel box entity
 
 | Name | Type | Description |
 |---|---|---|
@@ -1382,7 +1384,7 @@ boolean
 
 #### createVoxelDescription(voxelInfo, voxelKey) → {string}
 
-> English translation pending. See Japanese section below.
+Create voxel description HTML
 
 | Name | Type | Description |
 |---|---|---|
@@ -1391,15 +1393,15 @@ boolean
 
 #### getConfiguration() → {Object}
 
-> English translation pending. See Japanese section below.
+Get current configuration
 
 #### getEntityCount() → {number}
 
-> English translation pending. See Japanese section below.
+Get entity count
 
 #### renderBoundingBox(bounds)
 
-> English translation pending. See Japanese section below.
+Render a debug bounding box for given bounds
 
 | Name | Type | Description |
 |---|---|---|
@@ -1407,7 +1409,7 @@ boolean
 
 #### shouldApplyInsetOutline(isTopN) → {boolean}
 
-> English translation pending. See Japanese section below.
+Check if inset outline should be applied
 
 | Name | Type | Description |
 |---|---|---|
@@ -1415,7 +1417,7 @@ boolean
 
 #### updateOptions(newOptions)
 
-> English translation pending. See Japanese section below.
+Update rendering options
 
 | Name | Type | Description |
 |---|---|---|
@@ -1424,16 +1426,11 @@ boolean
 
 ## 日本語
 
-GeometryRenderer - 3D geometry rendering for VoxelRenderer
 ジオメトリレンダラー - ボクセル描画のための3Dジオメトリ描画
-
-Responsibilities:
 - ボクセルボックス描画 (Voxel box rendering)
-- インセット枠線描画 (Inset outline rendering) 
+- インセット枠線描画 (Inset outline rendering)
 - エッジポリライン描画 (Edge polyline rendering)
 - エンティティライフサイクル管理 (Entity lifecycle management)
-
-ADR-0009 Phase 4: VoxelRenderer responsibility separation
 
 ### コンストラクタ
 
@@ -1443,12 +1440,10 @@ ADR-0009 Phase 4: VoxelRenderer responsibility separation
 
 #### clear()
 
-Clear all managed entities
 管理対象の全エンティティをクリア
 
 #### createEdgePolylines(config) → {Array.<Cesium.Entity>}
 
-Create edge polylines for thick outline emulation
 太線エミュレーション用のエッジポリライン作成
 
 | 名前 | 型 | 説明 |
@@ -1692,7 +1687,6 @@ string
 
 #### createInsetOutline(config) → {Cesium.Entity}
 
-Create inset outline for a voxel  
 ボクセルのインセット枠線を作成
 
 | 名前 | 型 | 説明 |
@@ -2044,7 +2038,6 @@ number
 
 #### createThickOutlineFrames(config) → {Array.<Cesium.Entity>}
 
-Create thick outline frame structures
 枠線の厚み部分を視覚化するフレーム構造を作成
 
 | 名前 | 型 | 説明 |
@@ -2336,7 +2329,6 @@ string
 
 #### createVoxelBox(config) → {Cesium.Entity}
 
-Create a voxel box entity
 ボクセルボックスエンティティを作成
 
 | 名前 | 型 | 説明 |
@@ -2816,7 +2808,6 @@ boolean
 
 #### createVoxelDescription(voxelInfo, voxelKey) → {string}
 
-Create voxel description HTML
 ボクセルの説明HTMLを生成
 
 | 名前 | 型 | 説明 |
@@ -2826,17 +2817,14 @@ Create voxel description HTML
 
 #### getConfiguration() → {Object}
 
-Get current configuration
 現在の設定を取得
 
 #### getEntityCount() → {number}
 
-Get entity count
 エンティティ数を取得
 
 #### renderBoundingBox(bounds)
 
-Render a debug bounding box for given bounds
 指定された境界のデバッグ用バウンディングボックスを描画
 
 | 名前 | 型 | 説明 |
@@ -2845,7 +2833,6 @@ Render a debug bounding box for given bounds
 
 #### shouldApplyInsetOutline(isTopN) → {boolean}
 
-Check if inset outline should be applied
 インセット枠線を適用すべきかどうかを判定
 
 | 名前 | 型 | 説明 |
@@ -2854,7 +2841,6 @@ Check if inset outline should be applied
 
 #### updateOptions(newOptions)
 
-Update rendering options
 描画オプションを更新
 
 | 名前 | 型 | 説明 |

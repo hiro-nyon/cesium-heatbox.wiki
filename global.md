@@ -12,51 +12,51 @@
 
 #### (constant) COLOR_CONSTANTS
 
-> English translation pending. See Japanese section below.
+Color-related constants.
 
 #### (constant) COORDINATE_CONSTANTS
 
-> English translation pending. See Japanese section below.
+Coordinate-related constants.
 
 #### (constant) DEFAULT_OPTIONS
 
-> English translation pending. See Japanese section below.
+Default option values.
 
 #### (constant) DEFAULT_STATISTICS
 
-> English translation pending. See Japanese section below.
+Default statistics values.
 
 #### (constant) DEVICE_TIER_RANGES
 
-> English translation pending. See Japanese section below.
+Device tier constants
 
 #### (constant) ERROR_MESSAGES
 
-> English translation pending. See Japanese section below.
+Error message strings.
 
 #### (constant) LOG_LEVELS
 
-> English translation pending. See Japanese section below.
+Log level constants.
 
 #### (constant) Logger
 
-> English translation pending. See Japanese section below.
+Common logging utility.
 
 #### (constant) PERFORMANCE_LIMITS
 
-> English translation pending. See Japanese section below.
+Performance limits.
 
 #### (constant) VERSION
 
-> English translation pending. See Japanese section below.
+Library metadata.
 
 #### (constant) log
 
-> English translation pending. See Japanese section below.
+Wrapper functions for backward compatibility.
 
 #### applyAutoRenderBudget(options) → {Object}
 
-> English translation pending. See Japanese section below.
+Apply auto render budget to options
 
 | Name | Type | Description |
 |---|---|---|
@@ -83,11 +83,11 @@
 
 #### detectDeviceTier() → {Object}
 
-> English translation pending. See Japanese section below.
+Detect device tier and return appropriate maxRenderVoxels
 
 #### estimateInitialVoxelSize(bounds, entityCount, options) → {number}
 
-> English translation pending. See Japanese section below.
+Estimate initial voxel size based on data range.
 
 | Name | Type | Description |
 |---|---|---|
@@ -97,7 +97,7 @@
 
 #### estimateVoxelSizeBasic(bounds, entityCount) → {number}
 
-> English translation pending. See Japanese section below.
+Basic voxel size estimation (existing algorithm).
 
 | Name | Type | Description |
 |---|---|---|
@@ -106,7 +106,7 @@
 
 #### estimateVoxelSizeByOccupancy(bounds, entityCount, options) → {number}
 
-> English translation pending. See Japanese section below.
+Occupancy-based voxel size estimation with iterative approximation.
 
 | Name | Type | Description |
 |---|---|---|
@@ -116,7 +116,7 @@
 
 #### generateSampleData(total, config) → {Array.<Cesium.Entity>}
 
-> English translation pending. See Japanese section below.
+Generate clustered sample entities without adding to a viewer.
 
 | Name | Type | Description |
 |---|---|---|
@@ -143,15 +143,15 @@
 
 #### getDeviceInfo() → {Object}
 
-> English translation pending. See Japanese section below.
+Get device information
 
 #### getEnvironmentInfo() → {Object}
 
-> English translation pending. See Japanese section below.
+Get environment information.
 
 #### getLogLevel()
 
-> English translation pending. See Japanese section below.
+Determine current log level.
 
 #### getTokyoStationBounds() → {Object}
 
@@ -159,11 +159,11 @@
 
 #### getWebGLInfo() → {Object}
 
-> English translation pending. See Japanese section below.
+Get WebGL capability information
 
 #### hasValidPosition(entity) → {boolean}
 
-> English translation pending. See Japanese section below.
+Check whether an entity has a valid position.
 
 | Name | Type | Description |
 |---|---|---|
@@ -171,7 +171,7 @@
 
 #### isValidEntities(entities) → {boolean}
 
-> English translation pending. See Japanese section below.
+Check whether the entity array is valid.
 
 | Name | Type | Description |
 |---|---|---|
@@ -179,7 +179,7 @@
 
 #### isValidViewer(viewer) → {boolean}
 
-> English translation pending. See Japanese section below.
+Check whether a CesiumJS Viewer is valid.
 
 | Name | Type | Description |
 |---|---|---|
@@ -187,7 +187,7 @@
 
 #### isValidVoxelSize(voxelSize) → {boolean}
 
-> English translation pending. See Japanese section below.
+Check whether the voxel size is valid.
 
 | Name | Type | Description |
 |---|---|---|
@@ -195,7 +195,7 @@
 
 #### validateAndNormalizeOptions(options) → {Object}
 
-> English translation pending. See Japanese section below.
+Validate and normalize options.
 
 | Name | Type | Description |
 |---|---|---|
@@ -203,7 +203,7 @@
 
 #### validateVoxelCount(totalVoxels, voxelSize) → {Object}
 
-> English translation pending. See Japanese section below.
+Validate that total voxel count is within limits.
 
 | Name | Type | Description |
 |---|---|---|
@@ -221,62 +221,50 @@
 
 #### (constant) COLOR_CONSTANTS
 
-Color-related constants.
 色分け関連定数。
 
 #### (constant) COORDINATE_CONSTANTS
 
-Coordinate-related constants.
 座標変換定数。
 
 #### (constant) DEFAULT_OPTIONS
 
-Default option values.
 デフォルト設定値。
 
 #### (constant) DEFAULT_STATISTICS
 
-Default statistics values.
 統計情報のデフォルト値。
 
 #### (constant) DEVICE_TIER_RANGES
 
-Device tier constants
 端末ティア定数
 
 #### (constant) ERROR_MESSAGES
 
-Error message strings.
 エラーメッセージ。
 
 #### (constant) LOG_LEVELS
 
-Log level constants.
 ログレベル定数。
 
 #### (constant) Logger
 
-Common logging utility.
 ログ出力の共通ユーティリティ。
 
 #### (constant) PERFORMANCE_LIMITS
 
-Performance limits.
 パフォーマンス制限値。
 
 #### (constant) VERSION
 
-Library metadata.
 ライブラリのメタ情報。
 
 #### (constant) log
 
-Wrapper functions for backward compatibility.
 既存の console.log 置き換え用のラッパー関数群。
 
 #### applyAutoRenderBudget(options) → {Object}
 
-Apply auto render budget to options
 Auto Render Budgetをオプションに適用
 
 | 名前 | 型 | 説明 |
@@ -304,12 +292,10 @@ Auto Render Budgetをオプションに適用
 
 #### detectDeviceTier() → {Object}
 
-Detect device tier and return appropriate maxRenderVoxels
 端末ティアを検出し、適切なmaxRenderVoxelsを返す
 
 #### estimateInitialVoxelSize(bounds, entityCount, options) → {number}
 
-Estimate initial voxel size based on data range.
 データ範囲に基づいて初期ボクセルサイズを推定します。
 
 | 名前 | 型 | 説明 |
@@ -320,7 +306,6 @@ Estimate initial voxel size based on data range.
 
 #### estimateVoxelSizeBasic(bounds, entityCount) → {number}
 
-Basic voxel size estimation (existing algorithm).
 基本的なボクセルサイズ推定（既存アルゴリズム）
 
 | 名前 | 型 | 説明 |
@@ -330,7 +315,6 @@ Basic voxel size estimation (existing algorithm).
 
 #### estimateVoxelSizeByOccupancy(bounds, entityCount, options) → {number}
 
-Occupancy-based voxel size estimation with iterative approximation.
 占有率ベースのボクセルサイズ推定（反復近似）
 
 | 名前 | 型 | 説明 |
@@ -341,7 +325,6 @@ Occupancy-based voxel size estimation with iterative approximation.
 
 #### generateSampleData(total, config) → {Array.<Cesium.Entity>}
 
-Generate clustered sample entities without adding to a viewer.
 ビューアに追加せず、クラスター状のサンプルエンティティ配列を生成します。
 
 | 名前 | 型 | 説明 |
@@ -369,17 +352,14 @@ Generate clustered sample entities without adding to a viewer.
 
 #### getDeviceInfo() → {Object}
 
-Get device information
 端末情報を取得
 
 #### getEnvironmentInfo() → {Object}
 
-Get environment information.
 環境情報を取得します。
 
 #### getLogLevel()
 
-Determine current log level.
 現在のログレベルを決定します。
 NODE_ENV=production では ERROR と WARN のみ、DEBUG=true または NODE_ENV=development では全レベル出力。
 
@@ -389,12 +369,10 @@ NODE_ENV=production では ERROR と WARN のみ、DEBUG=true または NODE_ENV
 
 #### getWebGLInfo() → {Object}
 
-Get WebGL capability information
 WebGL能力情報を取得
 
 #### hasValidPosition(entity) → {boolean}
 
-Check whether an entity has a valid position.
 エンティティが有効な位置情報を持つかチェックします。
 
 | 名前 | 型 | 説明 |
@@ -403,7 +381,6 @@ Check whether an entity has a valid position.
 
 #### isValidEntities(entities) → {boolean}
 
-Check whether the entity array is valid.
 エンティティ配列が有効かチェックします。
 
 | 名前 | 型 | 説明 |
@@ -412,7 +389,6 @@ Check whether the entity array is valid.
 
 #### isValidViewer(viewer) → {boolean}
 
-Check whether a CesiumJS Viewer is valid.
 CesiumJS Viewerが有効かチェックします。
 
 | 名前 | 型 | 説明 |
@@ -421,7 +397,6 @@ CesiumJS Viewerが有効かチェックします。
 
 #### isValidVoxelSize(voxelSize) → {boolean}
 
-Check whether the voxel size is valid.
 ボクセルサイズが有効かチェックします。
 
 | 名前 | 型 | 説明 |
@@ -430,7 +405,6 @@ Check whether the voxel size is valid.
 
 #### validateAndNormalizeOptions(options) → {Object}
 
-Validate and normalize options.
 オプションを検証して正規化します。
 v0.1.5: batchMode 非推奨化と新機能バリデーションを追加。
 
@@ -440,7 +414,6 @@ v0.1.5: batchMode 非推奨化と新機能バリデーションを追加。
 
 #### validateVoxelCount(totalVoxels, voxelSize) → {Object}
 
-Validate that total voxel count is within limits.
 処理するボクセル数が制限内かチェックします。
 
 | 名前 | 型 | 説明 |

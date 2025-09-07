@@ -14,11 +14,11 @@
 
 #### getLastSelectionStats() → {Object|null}
 
-> English translation pending. See Japanese section below.
+Get the last selection statistics.
 
 #### selectVoxels(allVoxels, maxCount, context) → {Object}
 
-> English translation pending. See Japanese section below.
+Select voxels for rendering based on configured strategy.
 
 | Name | Type | Description |
 |---|---|---|
@@ -117,7 +117,6 @@ Object
 ## 日本語
 
 VoxelSelector - ボクセル選択戦略の実装
-
 Single Responsibility: ボクセル選択ロジックのみを担当
 - 戦略パターンを使用して選択アルゴリズムを切り替え可能
 - 純粋関数として設計（Cesium依存なし）
@@ -131,12 +130,10 @@ Single Responsibility: ボクセル選択ロジックのみを担当
 
 #### getLastSelectionStats() → {Object|null}
 
-Get the last selection statistics.
 最後の選択統計を取得。
 
 #### selectVoxels(allVoxels, maxCount, context) → {Object}
 
-Select voxels for rendering based on configured strategy.
 設定された戦略に基づいてレンダリング用ボクセルを選択。
 
 | 名前 | 型 | 説明 |

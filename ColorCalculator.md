@@ -4,7 +4,10 @@
 
 ## English
 
-> English translation pending. See Japanese section below.
+Color calculator class for voxel rendering.
+Handles linear interpolation, color map interpolation, and diverging color schemes.
+This class is stateless and provides pure functions for color calculations.
+All methods can be used without creating an instance (static methods).
 
 ### Constructor
 
@@ -14,7 +17,10 @@
 
 #### (static) calculateColor(normalizedDensity, rawValueopt, options) → {Cesium.Color}
 
-> English translation pending. See Japanese section below.
+- When diverging=true: Always uses diverging color scheme with rawValue, regardless of pivot value
+- When divergingPivot > 0: Standard deviation-based normalization around the pivot
+- When divergingPivot = 0: Sign-based mapping (negative→blue, positive→red, zero→white)
+- This ensures consistent diverging behavior across all pivot values
 
 | Name | Type | Attributes | Default | Description |
 |---|---|---|---|---|
@@ -245,7 +251,8 @@ number
 
 #### (static) calculateDivergingColor(rawValue, options) → {Cesium.Color}
 
-> English translation pending. See Japanese section below.
+When pivot=0: negative values → blue side (0-0.5), positive values → red side (0.5-1), zero → white (0.5)
+When pivot>0: standard deviation-based normalization around the pivot
 
 | Name | Type | Description |
 |---|---|---|
@@ -317,11 +324,11 @@ number
 
 #### (static) getAvailableColorMaps() → {Array.<string>}
 
-> English translation pending. See Japanese section below.
+Get available color map names.
 
 #### (static) interpolateFromColorMap(normalizedValue, colorMapName) → {Cesium.Color}
 
-> English translation pending. See Japanese section below.
+Interpolate color from a predefined color map.
 
 | Name | Type | Description |
 |---|---|---|
@@ -330,7 +337,7 @@ number
 
 #### (static) interpolateLinear(normalizedValue, minColor, maxColor) → {Cesium.Color}
 
-> English translation pending. See Japanese section below.
+Linear color interpolation between min and max colors.
 
 | Name | Type | Description |
 |---|---|---|
@@ -340,7 +347,7 @@ number
 
 #### (static) isValidColorMap(colorMapName) → {boolean}
 
-> English translation pending. See Japanese section below.
+Validate color map exists.
 
 | Name | Type | Description |
 |---|---|---|
@@ -349,15 +356,8 @@ number
 
 ## 日本語
 
-Color calculator class for voxel rendering.
-Handles linear interpolation, color map interpolation, and diverging color schemes.
-
-This class is stateless and provides pure functions for color calculations.
-All methods can be used without creating an instance (static methods).
-
 ボクセル描画用の色計算クラス。
 線形補間、カラーマップ補間、二極性配色を処理する。
-
 このクラスは状態を持たず、色計算のための純粋関数を提供する。
 すべてのメソッドはインスタンスを作成せずに使用可能（静的メソッド）。
 
@@ -370,11 +370,6 @@ All methods can be used without creating an instance (static methods).
 #### (static) calculateColor(normalizedDensity, rawValueopt, options) → {Cesium.Color}
 
 Diverging Color Behavior / 二極性配色の動作:
-- When diverging=true: Always uses diverging color scheme with rawValue, regardless of pivot value
-- When divergingPivot > 0: Standard deviation-based normalization around the pivot
-- When divergingPivot = 0: Sign-based mapping (negative→blue, positive→red, zero→white)  
-- This ensures consistent diverging behavior across all pivot values
-
 二極性配色=true: ピボット値に関わらず常にrawValueを使用して二極性配色
 ピボット > 0: ピボット中心の標準偏差ベース正規化
 ピボット = 0: 符号ベースマッピング（負→青、正→赤、0→白）
@@ -610,9 +605,6 @@ number
 #### (static) calculateDivergingColor(rawValue, options) → {Cesium.Color}
 
 Pivot=0 Handling / Pivot=0時の処理:
-When pivot=0: negative values → blue side (0-0.5), positive values → red side (0.5-1), zero → white (0.5)
-When pivot>0: standard deviation-based normalization around the pivot
-
 Pivot=0時: 負値→青側(0-0.5)、正値→赤側(0.5-1)、0→白(0.5)
 Pivot>0時: ピボット中心の標準的な偏差ベース正規化
 
@@ -686,12 +678,10 @@ number
 
 #### (static) getAvailableColorMaps() → {Array.<string>}
 
-Get available color map names.
 利用可能なカラーマップ名を取得。
 
 #### (static) interpolateFromColorMap(normalizedValue, colorMapName) → {Cesium.Color}
 
-Interpolate color from a predefined color map.
 定義済みカラーマップから色を補間。
 
 | 名前 | 型 | 説明 |
@@ -701,7 +691,6 @@ Interpolate color from a predefined color map.
 
 #### (static) interpolateLinear(normalizedValue, minColor, maxColor) → {Cesium.Color}
 
-Linear color interpolation between min and max colors.
 最小色と最大色の間での線形色補間。
 
 | 名前 | 型 | 説明 |
@@ -712,7 +701,6 @@ Linear color interpolation between min and max colors.
 
 #### (static) isValidColorMap(colorMapName) → {boolean}
 
-Validate color map exists.
 カラーマップが存在するかを検証。
 
 | 名前 | 型 | 説明 |

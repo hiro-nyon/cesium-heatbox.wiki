@@ -4,7 +4,9 @@
 
 ## English
 
-> English translation pending. See Japanese section below.
+AdaptiveController - Adaptive control logic for VoxelRenderer
+Responsibilities:
+ADR-0009 Phase 3: VoxelRenderer responsibility separation
 
 ### Constructor
 
@@ -14,7 +16,7 @@
 
 #### applyPresetLogic(preset, isTopN, normalizedDensity, isDenseArea, baseOptions) → {Object}
 
-> English translation pending. See Japanese section below.
+Apply preset-specific adaptive logic
 
 | Name | Type | Description |
 |---|---|---|
@@ -26,7 +28,7 @@
 
 #### calculateAdaptiveParams(voxelInfo, isTopN, voxelData, statistics, renderOptions) → {Object}
 
-> English translation pending. See Japanese section below.
+Calculate adaptive parameters for a voxel
 
 | Name | Type | Description |
 |---|---|---|
@@ -38,7 +40,7 @@
 
 #### calculateNeighborhoodDensity(voxelInfo, voxelData, radiusopt) → {Object}
 
-> English translation pending. See Japanese section below.
+Calculate neighborhood density around a voxel
 
 | Name | Type | Attributes | Description |
 |---|---|---|---|
@@ -139,11 +141,11 @@ number
 
 #### getConfiguration() → {Object}
 
-> English translation pending. See Japanese section below.
+Get current adaptive control configuration
 
 #### updateOptions(newOptions)
 
-> English translation pending. See Japanese section below.
+Update adaptive control options
 
 | Name | Type | Description |
 |---|---|---|
@@ -152,16 +154,11 @@ number
 
 ## 日本語
 
-AdaptiveController - Adaptive control logic for VoxelRenderer
 適応的制御ロジック - ボクセル描画の適応的制御を担当
-
-Responsibilities:
 - 近傍密度計算 (Neighborhood density calculation)
-- プリセット適用ロジック (Preset application logic) 
+- プリセット適用ロジック (Preset application logic)
 - 適応的パラメータ計算 (Adaptive parameter calculation)
 - カメラ距離・重なりリスク調整 (Camera distance & overlap risk adjustment)
-
-ADR-0009 Phase 3: VoxelRenderer responsibility separation
 
 ### コンストラクタ
 
@@ -171,7 +168,6 @@ ADR-0009 Phase 3: VoxelRenderer responsibility separation
 
 #### applyPresetLogic(preset, isTopN, normalizedDensity, isDenseArea, baseOptions) → {Object}
 
-Apply preset-specific adaptive logic
 プリセット固有の適応ロジックを適用
 
 | 名前 | 型 | 説明 |
@@ -184,7 +180,6 @@ Apply preset-specific adaptive logic
 
 #### calculateAdaptiveParams(voxelInfo, isTopN, voxelData, statistics, renderOptions) → {Object}
 
-Calculate adaptive parameters for a voxel
 ボクセルの適応的パラメータを計算
 
 | 名前 | 型 | 説明 |
@@ -197,7 +192,6 @@ Calculate adaptive parameters for a voxel
 
 #### calculateNeighborhoodDensity(voxelInfo, voxelData, radiusopt) → {Object}
 
-Calculate neighborhood density around a voxel
 ボクセル周辺の近傍密度を計算
 
 | 名前 | 型 | 属性 | 説明 |
@@ -299,12 +293,10 @@ number
 
 #### getConfiguration() → {Object}
 
-Get current adaptive control configuration
 現在の適応制御設定を取得
 
 #### updateOptions(newOptions)
 
-Update adaptive control options
 適応制御オプションを更新
 
 | 名前 | 型 | 説明 |

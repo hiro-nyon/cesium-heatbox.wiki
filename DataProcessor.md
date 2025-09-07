@@ -4,7 +4,7 @@
 
 ## English
 
-> English translation pending. See Japanese section below.
+Class responsible for processing entity data.
 
 ### Constructor
 
@@ -14,7 +14,7 @@
 
 #### (static) calculateStatistics(voxelData, grid) → {Object}
 
-> English translation pending. See Japanese section below.
+Calculate statistics from voxel data.
 
 | Name | Type | Description |
 |---|---|---|
@@ -23,7 +23,7 @@
 
 #### (static) classifyEntitiesIntoVoxels(entities, bounds, grid) → {Map}
 
-> English translation pending. See Japanese section below.
+Classify entities into voxels (simple implementation).
 
 | Name | Type | Description |
 |---|---|---|
@@ -33,7 +33,7 @@
 
 #### (static) getTopNVoxels(voxelData, topN) → {Array}
 
-> English translation pending. See Japanese section below.
+Get top-N densest voxels.
 
 | Name | Type | Description |
 |---|---|---|
@@ -43,7 +43,6 @@
 
 ## 日本語
 
-Class responsible for processing entity data.
 エンティティデータの処理を担当するクラス。
 
 ### コンストラクタ
@@ -54,7 +53,6 @@ Class responsible for processing entity data.
 
 #### (static) calculateStatistics(voxelData, grid) → {Object}
 
-Calculate statistics from voxel data.
 ボクセルデータから統計情報を計算します。
 
 | 名前 | 型 | 説明 |
@@ -64,7 +62,6 @@ Calculate statistics from voxel data.
 
 #### (static) classifyEntitiesIntoVoxels(entities, bounds, grid) → {Map}
 
-Classify entities into voxels (simple implementation).
 エンティティをボクセルに分類（シンプル実装）。
 
 | 名前 | 型 | 説明 |
@@ -75,7 +72,6 @@ Classify entities into voxels (simple implementation).
 
 #### (static) getTopNVoxels(voxelData, topN) → {Array}
 
-Get top-N densest voxels.
 上位 N 個のボクセルを取得します。
 
 | 名前 | 型 | 説明 |

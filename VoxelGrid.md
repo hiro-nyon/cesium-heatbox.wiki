@@ -4,7 +4,7 @@
 
 ## English
 
-> English translation pending. See Japanese section below.
+Class for managing 3D voxel grids.
 
 ### Constructor
 
@@ -14,7 +14,7 @@
 
 #### (static) createGrid(bounds, voxelSizeMeters) → {Object}
 
-> English translation pending. See Japanese section below.
+Create a grid from bounds and voxel size (simple version).
 
 | Name | Type | Description |
 |---|---|---|
@@ -23,7 +23,7 @@
 
 #### (static) getVoxelKey(x, y, z) → {string}
 
-> English translation pending. See Japanese section below.
+Generate a key from voxel indices.
 
 | Name | Type | Description |
 |---|---|---|
@@ -33,7 +33,7 @@
 
 #### (static) iterateAllVoxels(grid, callback)
 
-> English translation pending. See Japanese section below.
+Iterate all voxels and invoke callback per cell.
 
 | Name | Type | Description |
 |---|---|---|
@@ -42,7 +42,7 @@
 
 #### (static) parseVoxelKey(key) → {Object}
 
-> English translation pending. See Japanese section below.
+Parse voxel key into indices.
 
 | Name | Type | Description |
 |---|---|---|
@@ -51,7 +51,6 @@
 
 ## 日本語
 
-Class for managing 3D voxel grids.
 3Dボクセルグリッドを管理するクラス。
 
 ### コンストラクタ
@@ -62,7 +61,6 @@ Class for managing 3D voxel grids.
 
 #### (static) createGrid(bounds, voxelSizeMeters) → {Object}
 
-Create a grid from bounds and voxel size (simple version).
 境界情報とボクセルサイズからグリッドを作成（シンプル版）。
 
 | 名前 | 型 | 説明 |
@@ -72,7 +70,6 @@ Create a grid from bounds and voxel size (simple version).
 
 #### (static) getVoxelKey(x, y, z) → {string}
 
-Generate a key from voxel indices.
 ボクセルインデックスからキーを生成します。
 
 | 名前 | 型 | 説明 |
@@ -83,7 +80,6 @@ Generate a key from voxel indices.
 
 #### (static) iterateAllVoxels(grid, callback)
 
-Iterate all voxels and invoke callback per cell.
 グリッド内の全ボクセルを反復処理します。
 
 | 名前 | 型 | 説明 |
@@ -93,7 +89,6 @@ Iterate all voxels and invoke callback per cell.
 
 #### (static) parseVoxelKey(key) → {Object}
 
-Parse voxel key into indices.
 ボクセルキーからインデックスを解析します。
 
 | 名前 | 型 | 説明 |

@@ -4,7 +4,7 @@
 
 ## English
 
-> English translation pending. See Japanese section below.
+Class providing coordinate transformation utilities.
 
 ### Constructor
 
@@ -14,7 +14,7 @@
 
 #### (static) calculateBounds(entities) → {Object}
 
-> English translation pending. See Japanese section below.
+Calculate 3D bounds from an entity array.
 
 | Name | Type | Description |
 |---|---|---|
@@ -22,7 +22,7 @@
 
 #### (static) coordinateToCartesian3(lon, lat, alt) → {Cesium.Cartesian3}
 
-> English translation pending. See Japanese section below.
+Convert geographic coordinates to Cesium Cartesian3.
 
 | Name | Type | Description |
 |---|---|---|
@@ -32,7 +32,7 @@
 
 #### (static) voxelIndexToCoordinate(x, y, z, bounds, grid) → {Object}
 
-> English translation pending. See Japanese section below.
+Convert voxel indices to geographic coordinates (cell center).
 
 | Name | Type | Description |
 |---|---|---|
@@ -45,7 +45,6 @@
 
 ## 日本語
 
-Class providing coordinate transformation utilities.
 座標変換機能を提供するクラス。
 
 ### コンストラクタ
@@ -56,7 +55,6 @@ Class providing coordinate transformation utilities.
 
 #### (static) calculateBounds(entities) → {Object}
 
-Calculate 3D bounds from an entity array.
 エンティティ配列から 3D 境界を計算します。
 
 | 名前 | 型 | 説明 |
@@ -65,7 +63,6 @@ Calculate 3D bounds from an entity array.
 
 #### (static) coordinateToCartesian3(lon, lat, alt) → {Cesium.Cartesian3}
 
-Convert geographic coordinates to Cesium Cartesian3.
 地理座標を Cesium Cartesian3 に変換します。
 
 | 名前 | 型 | 説明 |
@@ -76,7 +73,6 @@ Convert geographic coordinates to Cesium Cartesian3.
 
 #### (static) voxelIndexToCoordinate(x, y, z, bounds, grid) → {Object}
 
-Convert voxel indices to geographic coordinates (cell center).
 ボクセルインデックスを地理座標（中心位置）に変換します。
 
 | 名前 | 型 | 説明 |

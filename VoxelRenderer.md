@@ -4,7 +4,10 @@
 
 ## English
 
-> English translation pending. See Japanese section below.
+VoxelRenderer - 3D voxel rendering orchestration class.
+v0.1.11: Refactored for Single Responsibility Principle (ADR-0009).
+Now serves as orchestrator delegating specialized tasks to:
+ColorCalculator, VoxelSelector, AdaptiveController, and GeometryRenderer.
 
 ### Constructor
 
@@ -18,11 +21,11 @@
 
 #### getSelectionStats() → {Object|null}
 
-> English translation pending. See Japanese section below.
+Get selection statistics.
 
 #### interpolateColor(normalizedDensity, rawValueopt) → {Cesium.Color}
 
-> English translation pending. See Japanese section below.
+Interpolate color based on density (v0.1.5: color maps supported).
 
 | Name | Type | Attributes | Default | Description |
 |---|---|---|---|---|
@@ -31,7 +34,16 @@
 
 #### render(voxelData, bounds, grid, statistics) → {number}
 
-> English translation pending. See Japanese section below.
+Render voxel data - Orchestrated rendering process.
+v0.1.11: Fully orchestrated implementation (ADR-0009 Phase 5):
+**Process Flow**:
+1. **GeometryRenderer.clear()** - Clear existing entities
+2. **VoxelSelector.selectVoxels()** - Apply selection strategy if needed
+3. **For each voxel**: Delegate to `_renderSingleVoxel()` for orchestration:
+- **AdaptiveController** - Calculate adaptive parameters
+- **ColorCalculator** - Compute colors based on density
+- **GeometryRenderer** - Create voxel box, outlines, and polylines
+4. **Return count** - Number of successfully rendered voxels
 
 | Name | Type | Description |
 |---|---|---|
@@ -42,7 +54,7 @@
 
 #### setVisible(show)
 
-> English translation pending. See Japanese section below.
+Toggle visibility.
 
 | Name | Type | Description |
 |---|---|---|
@@ -51,13 +63,7 @@
 
 ## 日本語
 
-VoxelRenderer - 3D voxel rendering orchestration class.
 3Dボクセル描画オーケストレーションクラス。
-
-v0.1.11: Refactored for Single Responsibility Principle (ADR-0009).
-Now serves as orchestrator delegating specialized tasks to:
-ColorCalculator, VoxelSelector, AdaptiveController, and GeometryRenderer.
-
 各専門クラスに特化タスクを委譲するオーケストレーション役に特化。
 
 ### コンストラクタ
@@ -73,12 +79,10 @@ v0.1.11: GeometryRendererに委譲 (ADR-0009 Phase 4)
 
 #### getSelectionStats() → {Object|null}
 
-Get selection statistics.
 選択統計を取得します。
 
 #### interpolateColor(normalizedDensity, rawValueopt) → {Cesium.Color}
 
-Interpolate color based on density (v0.1.5: color maps supported).
 密度に基づいて色を補間（v0.1.5: カラーマップ対応）。
 v0.1.11: ColorCalculatorに委譲 (ADR-0009 Phase 1)
 
@@ -89,27 +93,14 @@ v0.1.11: ColorCalculatorに委譲 (ADR-0009 Phase 1)
 
 #### render(voxelData, bounds, grid, statistics) → {number}
 
-Render voxel data - Orchestrated rendering process.
 ボクセルデータ描画 - オーケストレーション化された描画プロセス。
-
-v0.1.11: Fully orchestrated implementation (ADR-0009 Phase 5):
-
-**Process Flow**:
-1. **GeometryRenderer.clear()** - Clear existing entities
-2. **VoxelSelector.selectVoxels()** - Apply selection strategy if needed
-3. **For each voxel**: Delegate to `_renderSingleVoxel()` for orchestration:
-   - **AdaptiveController** - Calculate adaptive parameters
-   - **ColorCalculator** - Compute colors based on density  
-   - **GeometryRenderer** - Create voxel box, outlines, and polylines
-4. **Return count** - Number of successfully rendered voxels
-
 **実行フロー**:
 1. **GeometryRenderer.clear()** - 既存エンティティのクリア
 2. **VoxelSelector.selectVoxels()** - 必要に応じて選択戦略適用
 3. **各ボクセル**: `_renderSingleVoxel()` へのオーケストレーション委譲:
-   - **AdaptiveController** - 適応パラメータ計算
-   - **ColorCalculator** - 密度ベース色計算
-   - **GeometryRenderer** - ボクセルボックス・枠線・ポリライン作成
+- **AdaptiveController** - 適応パラメータ計算
+- **ColorCalculator** - 密度ベース色計算
+- **GeometryRenderer** - ボクセルボックス・枠線・ポリライン作成
 4. **カウント返却** - 正常描画されたボクセル数
 
 | 名前 | 型 | 説明 |
@@ -121,7 +112,6 @@ v0.1.11: Fully orchestrated implementation (ADR-0009 Phase 5):
 
 #### setVisible(show)
 
-Toggle visibility.
 表示/非表示を切り替えます。
 v0.1.11: GeometryRendererに委譲 (ADR-0009 Phase 5)
 

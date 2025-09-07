@@ -4,7 +4,8 @@
 
 ## English
 
-> English translation pending. See Japanese section below.
+Main class of CesiumJS Heatbox.
+Provides 3D voxel-based heatmap visualization in CesiumJS environments.
 
 ### Constructor
 
@@ -14,11 +15,11 @@
 
 #### clear()
 
-> English translation pending. See Japanese section below.
+Clear the heatmap and internal state.
 
 #### (async) createFromEntities(entities) → {Promise.<Object>}
 
-> English translation pending. See Japanese section below.
+Create heatmap from entities (async).
 
 | Name | Type | Description |
 |---|---|---|
@@ -26,15 +27,15 @@
 
 #### destroy()
 
-> English translation pending. See Japanese section below.
+Destroy the instance and release event listeners.
 
 #### dispose()
 
-> English translation pending. See Japanese section below.
+Alias for destroy() to match examples and tests.
 
 #### (async) fitView(bounds, options) → {Promise}
 
-> English translation pending. See Japanese section below.
+Fit view to data bounds with smart camera positioning.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
@@ -43,23 +44,23 @@
 
 #### getBounds() → {Object|null}
 
-> English translation pending. See Japanese section below.
+Get bounds info if available.
 
 #### getDebugInfo() → {Object}
 
-> English translation pending. See Japanese section below.
+Get debug information.
 
 #### getOptions() → {Object}
 
-> English translation pending. See Japanese section below.
+Get current options.
 
 #### getStatistics() → {Object|null}
 
-> English translation pending. See Japanese section below.
+Get statistics information.
 
 #### (async) setData(entities)
 
-> English translation pending. See Japanese section below.
+Set heatmap data and render.
 
 | Name | Type | Description |
 |---|---|---|
@@ -67,7 +68,7 @@
 
 #### setVisible(show)
 
-> English translation pending. See Japanese section below.
+Toggle visibility.
 
 | Name | Type | Description |
 |---|---|---|
@@ -75,7 +76,7 @@
 
 #### updateOptions(newOptions)
 
-> English translation pending. See Japanese section below.
+Update options and re-render if applicable.
 
 | Name | Type | Description |
 |---|---|---|
@@ -83,7 +84,7 @@
 
 #### (static) filterEntities(entities, predicate) → {Array.<Cesium.Entity>}
 
-> English translation pending. See Japanese section below.
+Filter entity array (utility static method).
 
 | Name | Type | Description |
 |---|---|---|
@@ -123,9 +124,6 @@ const options = {
 
 ## 日本語
 
-Main class of CesiumJS Heatbox.
-Provides 3D voxel-based heatmap visualization in CesiumJS environments.
-
 CesiumJS Heatbox メインクラス。
 CesiumJS 環境で 3D ボクセルベースのヒートマップ可視化を提供します。
 
@@ -137,12 +135,10 @@ CesiumJS 環境で 3D ボクセルベースのヒートマップ可視化を提�
 
 #### clear()
 
-Clear the heatmap and internal state.
 ヒートマップと内部状態をクリアします。
 
 #### (async) createFromEntities(entities) → {Promise.<Object>}
 
-Create heatmap from entities (async).
 エンティティからヒートマップを作成（非同期 API）。
 
 | 名前 | 型 | 説明 |
@@ -151,17 +147,14 @@ Create heatmap from entities (async).
 
 #### destroy()
 
-Destroy the instance and release event listeners.
 インスタンスを破棄し、イベントリスナーを解放します。
 
 #### dispose()
 
-Alias for destroy() to match examples and tests.
 互換性のための別名。destroy() を呼び出します。
 
 #### (async) fitView(bounds, options) → {Promise}
 
-Fit view to data bounds with smart camera positioning.
 データ境界にスマートなカメラ位置でビューをフィットします。
 
 | 名前 | 型 | 既定値 | 説明 |
@@ -171,27 +164,22 @@ Fit view to data bounds with smart camera positioning.
 
 #### getBounds() → {Object|null}
 
-Get bounds info if available.
 境界情報を取得します（未作成の場合は null）。
 
 #### getDebugInfo() → {Object}
 
-Get debug information.
 デバッグ情報を取得します。
 
 #### getOptions() → {Object}
 
-Get current options.
 現在のオプションを取得します。
 
 #### getStatistics() → {Object|null}
 
-Get statistics information.
 統計情報を取得します（未作成の場合は null）。
 
 #### (async) setData(entities)
 
-Set heatmap data and render.
 ヒートマップデータを設定し、描画を実行します。
 
 | 名前 | 型 | 説明 |
@@ -200,7 +188,6 @@ Set heatmap data and render.
 
 #### setVisible(show)
 
-Toggle visibility.
 表示/非表示を切り替えます。
 
 | 名前 | 型 | 説明 |
@@ -209,7 +196,6 @@ Toggle visibility.
 
 #### updateOptions(newOptions)
 
-Update options and re-render if applicable.
 オプションを更新し、必要に応じて再描画します。
 
 | 名前 | 型 | 説明 |
@@ -218,7 +204,6 @@ Update options and re-render if applicable.
 
 #### (static) filterEntities(entities, predicate) → {Array.<Cesium.Entity>}
 
-Filter entity array (utility static method).
 エンティティ配列をフィルタします（ユーティリティ・静的メソッド）。
 
 | 名前 | 型 | 説明 |
