@@ -54,7 +54,7 @@
 VoxelRenderer - 3D voxel rendering orchestration class.
 3Dボクセル描画オーケストレーションクラス。
 
-v0.1.11-alpha: Refactored for Single Responsibility Principle (ADR-0009).
+v0.1.11: Refactored for Single Responsibility Principle (ADR-0009).
 Now serves as orchestrator delegating specialized tasks to:
 ColorCalculator, VoxelSelector, AdaptiveController, and GeometryRenderer.
 
@@ -69,7 +69,7 @@ ColorCalculator, VoxelSelector, AdaptiveController, and GeometryRenderer.
 #### clear()
 
 描画されたエンティティを全てクリア
-v0.1.11-alpha: GeometryRendererに委譲 (ADR-0009 Phase 4)
+v0.1.11: GeometryRendererに委譲 (ADR-0009 Phase 4)
 
 #### getSelectionStats() → {Object|null}
 
@@ -80,7 +80,7 @@ Get selection statistics.
 
 Interpolate color based on density (v0.1.5: color maps supported).
 密度に基づいて色を補間（v0.1.5: カラーマップ対応）。
-v0.1.11-alpha: ColorCalculatorに委譲 (ADR-0009 Phase 1)
+v0.1.11: ColorCalculatorに委譲 (ADR-0009 Phase 1)
 
 | 名前 | 型 | 属性 | 既定値 | 説明 |
 |---|---|---|---|---|
@@ -92,7 +92,7 @@ v0.1.11-alpha: ColorCalculatorに委譲 (ADR-0009 Phase 1)
 Render voxel data - Orchestrated rendering process.
 ボクセルデータ描画 - オーケストレーション化された描画プロセス。
 
-v0.1.11-alpha: Fully orchestrated implementation (ADR-0009 Phase 5):
+v0.1.11: Fully orchestrated implementation (ADR-0009 Phase 5):
 
 **Process Flow**:
 1. **GeometryRenderer.clear()** - Clear existing entities
@@ -123,7 +123,7 @@ v0.1.11-alpha: Fully orchestrated implementation (ADR-0009 Phase 5):
 
 Toggle visibility.
 表示/非表示を切り替えます。
-v0.1.11-alpha: GeometryRendererに委譲 (ADR-0009 Phase 5)
+v0.1.11: GeometryRendererに委譲 (ADR-0009 Phase 5)
 
 | 名前 | 型 | 説明 |
 |---|---|---|
