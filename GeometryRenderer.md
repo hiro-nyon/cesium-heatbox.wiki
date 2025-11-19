@@ -24,7 +24,7 @@ Create edge polylines for thick outline emulation
 
 | Name | Type | Description |
 |---|---|---|
-| config | Object | Edge polyline configuration / エッジポリライン設定 Properties: `centerLon`, `centerLat`, `centerAlt` (number) / 中心座標、 `cellSizeX`, `cellSizeY` (number) / フットプリント寸法、 `boxHeight` (number) / ボックス高さ、 `outlineColor` (Cesium.Color) / 枠線色、 `outlineWidth` (number) / 枠線太さ、 `voxelKey` (string) / ボクセルキー |
+| config | Object | Edge polyline configuration / エッジポリライン設定 Properties: `centerLon`, `centerLat`, `centerAlt` (number) / 中心座標、 `cellSizeX`, `cellSizeY` (number) / フットプリント寸法、 `boxHeight` (number) / ボックス高さ、 `outlineColor` (Cesium.Color) / 枠線色、 `outlineWidth` (number) / 枠線太さ、 `outlineOpacity` (number) / 枠線透明度、 `voxelKey` (string) / ボクセルキー |
 
 #### createInsetOutline(config) → {Cesium.Entity}
 
@@ -116,7 +116,7 @@ Update rendering options
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| config | Object | Edge polyline configuration / エッジポリライン設定 Properties: `centerLon`, `centerLat`, `centerAlt` (number) / 中心座標、 `cellSizeX`, `cellSizeY` (number) / フットプリント寸法、 `boxHeight` (number) / ボックス高さ、 `outlineColor` (Cesium.Color) / 枠線色、 `outlineWidth` (number) / 枠線太さ、 `voxelKey` (string) / ボクセルキー |
+| config | Object | Edge polyline configuration / エッジポリライン設定 Properties: `centerLon`, `centerLat`, `centerAlt` (number) / 中心座標、 `cellSizeX`, `cellSizeY` (number) / フットプリント寸法、 `boxHeight` (number) / ボックス高さ、 `outlineColor` (Cesium.Color) / 枠線色、 `outlineWidth` (number) / 枠線太さ、 `outlineOpacity` (number) / 枠線透明度、 `voxelKey` (string) / ボクセルキー |
 
 #### createInsetOutline(config) → {Cesium.Entity}
 

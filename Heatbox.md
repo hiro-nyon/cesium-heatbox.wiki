@@ -27,9 +27,21 @@ Resolves with the statistics snapshot calculated by getStatistics.
 |---|---|---|
 | entities | Array.<Cesium.Entity> | Target entities array / 対象エンティティ配列 |
 
+#### createLegend(containeropt) → {HTMLElement|null}
+
+Create a classification legend (Phase 5).
+
+| Name | Type | Attributes | Default | Description |
+|---|---|---|---|---|
+| container | HTMLElement | <optional> | null | 追加先コンテナ（省略時はbodyに追加） |
+
 #### destroy()
 
 Destroy the instance and release event listeners.
+
+#### destroyLegend()
+
+Destroy legend UI.
 
 #### dispose()
 
@@ -101,6 +113,10 @@ Show performance overlay
 #### togglePerformanceOverlay() → {boolean}
 
 Toggle performance overlay visibility
+
+#### updateLegend()
+
+Update legend contents using latest classifier.
 
 #### updateOptions(newOptions)
 
@@ -187,9 +203,21 @@ CesiumJS 環境で 3D ボクセルベースのヒートマップ可視化を提�
 |---|---|---|
 | entities | Array.<Cesium.Entity> | Target entities array / 対象エンティティ配列 |
 
+#### createLegend(containeropt) → {HTMLElement|null}
+
+分類用の凡例UIを生成します。
+
+| 名前 | 型 | 属性 | 既定値 | 説明 |
+|---|---|---|---|---|
+| container | HTMLElement | <optional> | null | 追加先コンテナ（省略時はbodyに追加） |
+
 #### destroy()
 
 インスタンスを破棄し、イベントリスナーを解放します。
+
+#### destroyLegend()
+
+凡例UIを破棄します。
 
 #### dispose()
 
@@ -266,6 +294,10 @@ CesiumJS 環境で 3D ボクセルベースのヒートマップ可視化を提�
 #### togglePerformanceOverlay() → {boolean}
 
 パフォーマンスオーバーレイの表示/非表示切り替え
+
+#### updateLegend()
+
+最新の分類状態で凡例を更新します。
 
 #### updateOptions(newOptions)
 

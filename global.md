@@ -100,6 +100,10 @@ Coerce various input types to boolean while respecting common string representat
 | value | * |  |  | 値 |
 | fallback | boolean | <optional> | false | 未定義/無効値時のフォールバック |
 
+#### colorToCss()
+
+Legend UI component for Heatbox classification.
+
 #### computeSpatialIdEdgeCaseMetrics(adapter) → {Object}
 
 Compute SpatialIdEdgeCaseMetrics for a given adapter instance.
@@ -485,6 +489,10 @@ Auto Render Budgetをオプションに適用
 |---|---|---|---|---|
 | value | * |  |  | 値 |
 | fallback | boolean | <optional> | false | 未定義/無効値時のフォールバック |
+
+#### colorToCss()
+
+Heatboxの分類用凡例コンポーネント。
 
 #### computeSpatialIdEdgeCaseMetrics(adapter) → {Object}
 
