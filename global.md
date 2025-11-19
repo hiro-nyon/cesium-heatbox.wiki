@@ -391,6 +391,10 @@ Warn once about deprecated feature
 
 #### SpatialIdEdgeCaseMetrics
 
+#### TemporalDataEntry
+
+#### TemporalOptions
+
 
 ## 日本語
 
@@ -784,3 +788,7 @@ v0.1.5: batchMode 非推奨化と新機能バリデーションを追加。
 #### ProfileName
 
 #### SpatialIdEdgeCaseMetrics
+
+#### TemporalDataEntry
+
+#### TemporalOptions

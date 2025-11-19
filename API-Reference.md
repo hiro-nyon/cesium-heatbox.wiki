@@ -16,6 +16,8 @@ This documentation is auto-generated from JSDoc comments in the source code.
 - [Heatbox](Heatbox) — Main class of CesiumJS Heatbox.
 - [PerformanceOverlay](PerformanceOverlay) — Performance Overlay UI component
 - [SpatialIdAdapter](SpatialIdAdapter) — SpatialIdAdapter - Abstraction layer for spatial ID providers
+- [TimeController](TimeController) — Controller to synchronize Heatbox with Cesium Clock.
+- [TimeSlicer](TimeSlicer) — TimeSlicer class for managing and retrieving time-series data.
 - [VoxelGrid](VoxelGrid) — Class for managing 3D voxel grids.
 - [VoxelRenderer](VoxelRenderer) — VoxelRenderer - 3D voxel rendering orchestration class.
 - [VoxelSelector](VoxelSelector) — Voxel selection strategy executor.
@@ -23,7 +25,7 @@ This documentation is auto-generated from JSDoc comments in the source code.
 
 ### Version Information
 
-- **Current Version**: 1.1.0
+- **Current Version**: 1.2.0-alpha.1
 - **Last Updated**: 2025-11-19
 - **Generated From**: JSDoc → Markdown conversion
 
@@ -47,6 +49,8 @@ This documentation is auto-generated from JSDoc comments in the source code.
 - [Heatbox](Heatbox) — CesiumJS Heatbox メインクラス。
 - [PerformanceOverlay](PerformanceOverlay) — パフォーマンスオーバーレイUIコンポーネント
 - [SpatialIdAdapter](SpatialIdAdapter) — 空間IDプロバイダーの抽象化層
+- [TimeController](TimeController) — Cesium Clock と Heatbox を連携させるコントローラ。
+- [TimeSlicer](TimeSlicer) — 時系列データの管理と高速検索を担当するクラス。
 - [VoxelGrid](VoxelGrid) — 3Dボクセルグリッドを管理するクラス。
 - [VoxelRenderer](VoxelRenderer) — 3Dボクセル描画オーケストレーションクラス。
 - [VoxelSelector](VoxelSelector) — VoxelSelector - ボクセル選択戦略の実装。
@@ -54,7 +58,7 @@ This documentation is auto-generated from JSDoc comments in the source code.
 
 ### バージョン情報
 
-- **現在のバージョン**: 1.1.0
+- **現在のバージョン**: 1.2.0-alpha.1
 - **最終更新**: 2025-11-19
 - **生成元**: JSDoc → Markdown変換
 
