@@ -25,8 +25,8 @@ This documentation is auto-generated from JSDoc comments in the source code.
 
 ### Version Information
 
-- **Current Version**: 1.2.0-alpha.1
-- **Last Updated**: 2025-11-19
+- **Current Version**: 1.2.1-alpha.3
+- **Last Updated**: 2026-04-01
 - **Generated From**: JSDoc → Markdown conversion
 
 ### Quick Links
@@ -58,8 +58,8 @@ This documentation is auto-generated from JSDoc comments in the source code.
 
 ### バージョン情報
 
-- **現在のバージョン**: 1.2.0-alpha.1
-- **最終更新**: 2025-11-19
+- **現在のバージョン**: 1.2.1-alpha.3
+- **最終更新**: 2026-04-01
 - **生成元**: JSDoc → Markdown変換
 
 ### クイックリンク
