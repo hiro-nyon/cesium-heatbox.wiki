@@ -25,7 +25,7 @@ This documentation is auto-generated from JSDoc comments in the source code.
 
 ### Version Information
 
-- **Current Version**: 1.2.1-alpha.3
+- **Current Version**: 1.2.1
 - **Last Updated**: 2026-04-01
 - **Generated From**: JSDoc → Markdown conversion
 
@@ -58,7 +58,7 @@ This documentation is auto-generated from JSDoc comments in the source code.
 
 ### バージョン情報
 
-- **現在のバージョン**: 1.2.1-alpha.3
+- **現在のバージョン**: 1.2.1
 - **最終更新**: 2026-04-01
 - **生成元**: JSDoc → Markdown変換
 
