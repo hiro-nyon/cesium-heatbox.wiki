@@ -15,6 +15,7 @@ This documentation is auto-generated from JSDoc comments in the source code.
 - [GeometryRenderer](GeometryRenderer) — GeometryRenderer - Creates Cesium entities consumed by VoxelRenderer.
 - [Heatbox](Heatbox) — Main class of CesiumJS Heatbox.
 - [PerformanceOverlay](PerformanceOverlay) — Performance Overlay UI component
+- [RenderPlanner](RenderPlanner) — Lightweight render planner for prioritization, LoD, and viewport culling.
 - [SpatialIdAdapter](SpatialIdAdapter) — SpatialIdAdapter - Abstraction layer for spatial ID providers
 - [TimeController](TimeController) — Controller to synchronize Heatbox with Cesium Clock.
 - [TimeSlicer](TimeSlicer) — TimeSlicer class for managing and retrieving time-series data.
@@ -25,8 +26,8 @@ This documentation is auto-generated from JSDoc comments in the source code.
 
 ### Version Information
 
-- **Current Version**: 1.2.1
-- **Last Updated**: 2026-04-01
+- **Current Version**: 1.3.4
+- **Last Updated**: 2026-04-07
 - **Generated From**: JSDoc → Markdown conversion
 
 ### Quick Links
@@ -48,6 +49,7 @@ This documentation is auto-generated from JSDoc comments in the source code.
 - [GeometryRenderer](GeometryRenderer) — ジオメトリレンダラー - VoxelRenderer が利用する Cesium エンティティを生成・管理
 - [Heatbox](Heatbox) — CesiumJS Heatbox メインクラス。
 - [PerformanceOverlay](PerformanceOverlay) — パフォーマンスオーバーレイUIコンポーネント
+- [RenderPlanner](RenderPlanner) — 描画優先度、簡易LoD、ビューポートカリングを担当する軽量プランナー。
 - [SpatialIdAdapter](SpatialIdAdapter) — 空間IDプロバイダーの抽象化層
 - [TimeController](TimeController) — Cesium Clock と Heatbox を連携させるコントローラ。
 - [TimeSlicer](TimeSlicer) — 時系列データの管理と高速検索を担当するクラス。
@@ -58,8 +60,8 @@ This documentation is auto-generated from JSDoc comments in the source code.
 
 ### バージョン情報
 
-- **現在のバージョン**: 1.2.1
-- **最終更新**: 2026-04-01
+- **現在のバージョン**: 1.3.4
+- **最終更新**: 2026-04-07
 - **生成元**: JSDoc → Markdown変換
 
 ### クイックリンク

@@ -80,14 +80,15 @@ Get statistics information.
 
 Hide performance overlay
 
-#### (async) setData(entities) → {Promise.<void>}
+#### (async) setData(entities, runtimeOptionsopt) → {Promise.<void>}
 
 Set heatmap data and render.
 Calculates bounds, prepares the voxel grid, runs classification, and finally renders.
 
-| Name | Type | Description |
-|---|---|---|
-| entities | Array.<Cesium.Entity> | Target entities array / 対象エンティティ配列 |
+| Name | Type | Attributes | Default | Description |
+|---|---|---|---|---|
+| entities | Array.<Cesium.Entity> |  |  | Target entities array / 対象エンティティ配列 |
+| runtimeOptions | Object | <optional> | {} | Internal runtime options / 内部実行オプション |
 
 #### setPerformanceOverlayEnabled(enabled, optionsopt) → {boolean}
 
@@ -125,6 +126,15 @@ Update options and re-render if applicable.
 | Name | Type | Description |
 |---|---|---|
 | newOptions | HeatboxOptions | New options (partial allowed) / 新しいオプション（部分指定可） |
+
+#### (async) updateValues(entities, runtimeOptionsopt) → {Promise.<void>}
+
+Update voxel values while reusing the current bounds/grid when possible.
+
+| Name | Type | Attributes | Default | Description |
+|---|---|---|---|---|
+| entities | Array.<Cesium.Entity> |  |  | Target entities array / 対象エンティティ配列 |
+| runtimeOptions | Object | <optional> | {} | Internal runtime options / 内部実行オプション |
 
 #### (static) filterEntities(entities, predicate) → {Array.<Cesium.Entity>}
 
@@ -262,13 +272,14 @@ CesiumJS 環境で 3D ボクセルベースのヒートマップ可視化を提�
 
 パフォーマンスオーバーレイを非表示
 
-#### (async) setData(entities) → {Promise.<void>}
+#### (async) setData(entities, runtimeOptionsopt) → {Promise.<void>}
 
 ヒートマップデータを設定し、境界計算→ボクセル分類→描画の順で処理します。
 
-| 名前 | 型 | 説明 |
-|---|---|---|
-| entities | Array.<Cesium.Entity> | Target entities array / 対象エンティティ配列 |
+| 名前 | 型 | 属性 | 既定値 | 説明 |
+|---|---|---|---|---|
+| entities | Array.<Cesium.Entity> |  |  | Target entities array / 対象エンティティ配列 |
+| runtimeOptions | Object | <optional> | {} | Internal runtime options / 内部実行オプション |
 
 #### setPerformanceOverlayEnabled(enabled, optionsopt) → {boolean}
 
@@ -306,6 +317,15 @@ CesiumJS 環境で 3D ボクセルベースのヒートマップ可視化を提�
 | 名前 | 型 | 説明 |
 |---|---|---|
 | newOptions | HeatboxOptions | New options (partial allowed) / 新しいオプション（部分指定可） |
+
+#### (async) updateValues(entities, runtimeOptionsopt) → {Promise.<void>}
+
+可能な場合は既存の bounds/grid を再利用して値更新のみを行います。
+
+| 名前 | 型 | 属性 | 既定値 | 説明 |
+|---|---|---|---|---|
+| entities | Array.<Cesium.Entity> |  |  | Target entities array / 対象エンティティ配列 |
+| runtimeOptions | Object | <optional> | {} | Internal runtime options / 内部実行オプション |
 
 #### (static) filterEntities(entities, predicate) → {Array.<Cesium.Entity>}
 
