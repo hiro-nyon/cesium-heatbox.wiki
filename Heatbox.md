@@ -173,19 +173,35 @@ const stats = await heatbox.createFromEntities(entities);
 console.log('rendered voxels:', stats.renderedVoxels);
 ```
 
-## v0.1.6 New Features
+## Classification Example
 
 ```javascript
-// Adaptive outline width control
-const options = {
-  outlineWidthResolver: ({ voxel, isTopN, normalizedDensity }) => {
-    if (isTopN) return 6;           // TopN: thick outline
-    if (normalizedDensity > 0.7) return 1; // Dense: thin
-    return 3;                       // Sparse: normal
-  },
-  voxelGap: 1.5,        // Gap between voxels (meters)
-  outlineOpacity: 0.8   // Outline transparency
-};
+const heatbox = new Heatbox(viewer, {
+  classification: {
+    enabled: true,
+    scheme: 'quantile',
+    classes: 5,
+    colorMap: ['#0f172a', '#1d4ed8', '#22d3ee', '#f97316', '#facc15']
+  }
+});
+
+await heatbox.createFromEntities(entities);
+const legendElement = heatbox.createLegend();
+```
+
+## Temporal Example
+
+```javascript
+const heatbox = new Heatbox(viewer, {
+  temporal: {
+    enabled: true,
+    classificationScope: 'global',
+    data: [
+      { start: '2024-01-01T00:00:00Z', stop: '2024-01-01T06:00:00Z', data: morning },
+      { start: '2024-01-01T06:00:00Z', stop: '2024-01-01T12:00:00Z', data: afternoon }
+    ]
+  }
+});
 ```
 
 ## 日本語
